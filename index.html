@@ -1,0 +1,1719 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071233">
+<link rel="preload" as="font" type="font/woff2" href="bricolage.woff2" crossorigin>
+<title>Baixou Já: ofertas e cupons enviados hoje</title>
+<meta name="description" content="As ofertas e os cupons que o Baixou Já enviou nas últimas 24 horas, com preço, cupom e link direto da loja.">
+<link rel="alternate" type="application/json" href="ofertas.json" title="Ofertas em JSON">
+<link rel="icon" href="logo.webp">
+<style>
+@font-face { font-family: "Bricolage"; src: url("bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --marinho: #0b1b4a; --fundo-topo: #071233; --laranja: #ff6b1a; --papel: #ffffff; --nevoa: #eef1f8;
+  --tinta: #0e1530; --apagado: #556080; --linha: #d6dcea;
+  --titulo: "Bricolage", "Segoe UI", system-ui, sans-serif;
+  --corpo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 130px; }
+body { margin: 0; touch-action: manipulation; -webkit-tap-highlight-color: rgba(255, 107, 26, 0.25); background: var(--nevoa); color: var(--tinta); font: 16px/1.5 var(--corpo); }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border-radius: 6px; }
+.largura { max-width: 880px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+.pular { position: absolute; left: -9999px; top: 8px; padding: 10px 14px; border-radius: 8px; background: #fff; color: var(--fundo-topo); font-weight: 600; }
+.pular:focus { left: 8px; z-index: 2; }
+
+.topo { background: var(--fundo-topo); color: #fff; padding: 28px 0 30px; border-bottom: 6px solid var(--laranja); }
+.marca { display: flex; align-items: center; gap: 12px; }
+.marca img { width: 52px; height: 52px; border-radius: 50%; display: block; }
+.marca span { font: 700 1.125rem/1 var(--titulo); letter-spacing: -0.01em; }
+.marca small { display: block; margin-top: 4px; font: 400 0.875rem/1 var(--corpo); color: #b9c3e3; }
+.topo h1 { margin: 22px 0 8px; font: 800 clamp(2rem, 7vw, 3.25rem)/1.02 var(--titulo); letter-spacing: -0.03em; text-wrap: balance; }
+.topo p { margin: 0; max-width: 34em; color: #d4dbf2; }
+.entrar { display: inline-block; margin-top: 20px; padding: 13px 22px; border-radius: 999px; background: var(--laranja); color: var(--fundo-topo); font: 700 1rem/1 var(--titulo); text-decoration: none; }
+.entrar:hover { background: #ff8440; }
+
+.status { margin: 18px 0 6px; color: var(--apagado); font-size: 0.9375rem; }
+.lista { list-style: none; margin: 0 0 28px; padding: 0; background: var(--papel); border: 1px solid var(--linha); border-radius: 18px; overflow: hidden; }
+.oferta { border-top: 1px solid var(--linha); margin-top: -1px; }
+.oferta { content-visibility: auto; contain-intrinsic-size: auto 190px; }
+.texto { min-width: 0; }
+.oferta article { display: grid; grid-template-columns: 92px 1fr; gap: 6px 14px; padding: 16px; }
+.foto { width: 92px; height: 92px; border-radius: 12px; background: var(--nevoa); overflow: hidden; }
+.foto img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
+.frase { margin: 0 0 3px; color: var(--marinho); font: 700 0.8125rem/1.3 var(--titulo); }
+.texto h2 { margin: 0; font: 600 1rem/1.3 var(--corpo); overflow-wrap: anywhere; }
+.origem { margin: 4px 0 0; color: var(--apagado); font-size: 0.875rem; }
+.cupom { display: inline-block; margin: 8px 0 0; padding: 4px 10px; border: 1.5px dashed var(--marinho); border-radius: 8px; font-size: 0.875rem; }
+.cupom strong { font: 700 0.9375rem/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.02em; user-select: all; }
+.valor { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-top: 8px; }
+.antes { flex-basis: 100%; display: flex; align-items: center; gap: 10px; }
+.antes:empty { display: none; }
+.queda { padding: 4px 9px; border-radius: 6px; background: var(--laranja); color: var(--fundo-topo); font: 800 0.875rem/1 var(--titulo); }
+.de { color: var(--apagado); font-size: 0.875rem; }
+.por { font: 800 1.625rem/1 var(--titulo); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ir { margin-left: auto; padding: 11px 16px; border-radius: 10px; background: var(--marinho); color: #fff; font: 600 0.9375rem/1 var(--corpo); text-decoration: none; }
+.ir:hover { background: #16307a; }
+[hidden] { display: none !important; }
+.filtros { position: sticky; top: 0; z-index: 1; background: var(--nevoa); padding: 12px 0 10px; border-bottom: 1px solid var(--linha); }
+.filtros input { width: 100%; height: 48px; padding: 0 16px; border: 1.5px solid #7d88a6; border-radius: 12px; background: #fff; color: var(--tinta); font: 400 1rem/1 var(--corpo); }
+.filtros input::placeholder { color: var(--apagado); }
+.filtros input:focus-visible, .filtros button:focus-visible, summary:focus-visible { outline: 3px solid var(--laranja); outline-offset: 2px; }
+.chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; padding: 3px; margin-inline: -3px; }
+.chips::-webkit-scrollbar { display: none; }
+.chips button { flex: none; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--linha); border-radius: 999px; background: #fff; color: var(--marinho); font: 600 0.9375rem/1 var(--corpo); cursor: pointer; }
+.chips button span { font-weight: 400; color: var(--apagado); font-variant-numeric: tabular-nums; }
+.chips button[aria-pressed="true"] { background: var(--marinho); border-color: var(--marinho); color: #fff; }
+.chips button[aria-pressed="true"] span { color: #d4dbf2; }
+.cupons { margin: 18px 0 0; border: 1.5px dashed var(--marinho); border-radius: 18px; background: #fff; }
+.cupons summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 12px 18px; cursor: pointer; list-style: none; border-radius: 18px; font: 700 1.0625rem/1.25 var(--titulo); color: var(--marinho); }
+.cupons summary::-webkit-details-marker { display: none; }
+.cupons summary::after { content: ""; flex: none; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: translateY(-3px) rotate(45deg); }
+.cupons[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.cupons-dentro { padding: 0 18px 18px; }
+.cupons-dentro > p { margin: 0 0 14px; max-width: 46em; color: var(--apagado); font-size: 0.9375rem; }
+.cupons ul { list-style: none; margin: 16px 0 0; padding: 0; }
+.cupons li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--linha); }
+.cupons li strong { font: 800 1.125rem/1.15 var(--titulo); }
+.cupons li b, .cupons li span, .cupons li em { display: block; font-size: 0.875rem; line-height: 1.4; }
+.cupons li b { font-size: 0.9375rem; font-weight: 600; }
+.cupons li span { color: var(--apagado); }
+.cupons li em { font-style: normal; color: #a23c00; }
+.cupons .ir { display: inline-block; margin: 0; }
+.nada { padding: 32px 20px; text-align: center; }
+.nada button { margin-top: 12px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--marinho); color: #fff; font: 600 0.9375rem/1 var(--corpo); cursor: pointer; }
+.vazio { padding: 40px 20px; text-align: center; color: var(--apagado); }
+
+.rodape { padding: 0 0 40px; color: var(--apagado); font-size: 0.875rem; }
+.rodape p { margin: 0 0 8px; max-width: 46em; }
+
+@media (min-width: 720px) {
+  .cupons ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .oferta article { grid-template-columns: 116px 1fr 190px; gap: 0 20px; padding: 20px 22px; align-items: center; }
+  .foto { width: 116px; height: 116px; }
+  .texto h2 { font-size: 1.0625rem; }
+  .valor { grid-column: auto; flex-direction: column; align-items: flex-end; gap: 6px; padding-top: 0; text-align: right; }
+  .antes { flex-basis: auto; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .ir { margin-left: 0; margin-top: 4px; }
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#ofertas">Pular para as ofertas</a>
+<header class="topo">
+  <div class="largura">
+    <div class="marca">
+      <img src="logo.webp" alt="" width="52" height="52">
+      <span translate="no">Baixou Já<small>@obaixouja</small></span>
+    </div>
+    <h1>Baixou o preço, a gente avisa.</h1>
+    <p>Estas são as ofertas e os cupons enviados nas últimas 24 horas. Elas saem primeiro no grupo do WhatsApp, que é grátis.</p>
+    <a class="entrar" href="https://chat.whatsapp.com/JCkrg5CCZIYBxN3w2ETFmJ" rel="noopener">Entrar no grupo do WhatsApp</a>
+  </div>
+</header>
+<main class="largura" id="ofertas">
+  <details class="cupons">
+    <summary>30 cupons para ativar no Mercado Livre</summary>
+    <div class="cupons-dentro">
+      <p>São cupons sem código: você ativa na página de cupons do Mercado Livre, com a sua conta, e o desconto entra no carrinho. Podem mudar de uma conta para outra e acabar antes do prazo.</p>
+      <a class="ir" href="https://www.mercadolivre.com.br/cupons?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ativar cupons no Mercado Livre</a>
+      <ul>
+      <li>
+        <strong>50% OFF</strong>
+        <div><b>Beleza e Cuidado Pessoal</b><span>Em produtos de Grifeseestilo. Compra mínima R$ 5,00. Desconto de até R$ 5.000,00.</span><em>Vence 27 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>50% OFF</strong>
+        <div><b>Entretenimento</b><span>Em produtos de Grifeseestilo. Compra mínima R$ 5,00. Desconto de até R$ 5.000,00.</span><em>Vence 27 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>35% OFF</strong>
+        <div><b>Brinquedos, Hobbies e Bebês</b><span>Em produtos selecionados. Compra mínima R$ 150,00. Desconto de até R$ 56,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>30% OFF</strong>
+        <div><b>Brinquedos, Hobbies e Bebês</b><span>Em produtos selecionados. Compra mínima R$ 49,09. Desconto de até R$ 100,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>25% OFF</strong>
+        <div><b>Brinquedos, Hobbies e Bebês</b><span>Em produtos selecionados. Compra mínima R$ 59,09. Desconto de até R$ 100,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>25% OFF</strong>
+        <div><b>Brinquedos, Hobbies e Bebês</b><span>Em produtos selecionados. Compra mínima R$ 69,09. Desconto de até R$ 50,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>25% OFF</strong>
+        <div><b>Brinquedos, Hobbies e Bebês</b><span>Em produtos selecionados. Compra mínima R$ 199,00. Desconto de até R$ 100,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>25% OFF</strong>
+        <div><b>Alimentos e Bebidas</b><span>Em produtos selecionados. Compra mínima R$ 49,09. Desconto de até R$ 100,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>25% OFF</strong>
+        <div><b>Esportes e Fitness</b><span>Em produtos selecionados. Compra mínima R$ 79,00. Desconto de até R$ 30,00.</span><em>Vence 6 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>25% OFF</strong>
+        <div><b>Moda e acessórios</b><span>Em produtos selecionados. Compra mínima R$ 79,00. Desconto de até R$ 30,00.</span><em>Vence 6 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>20% OFF</strong>
+        <div><b>Brinquedos, Hobbies e Bebês</b><span>Em produtos selecionados. Sem compra mínima. Desconto de até R$ 1.000,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>20% OFF</strong>
+        <div><b>Esportes e Fitness</b><span>Em produtos selecionados. Compra mínima R$ 89,00. Desconto de até R$ 20,00.</span><em>Vence 6 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>20% OFF</strong>
+        <div><b>Esportes e Fitness</b><span>Em produtos selecionados. Sem compra mínima. Desconto de até R$ 1.000,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>20% OFF</strong>
+        <div><b>Moda e acessórios</b><span>Em produtos selecionados. Compra mínima R$ 89,00. Desconto de até R$ 20,00.</span><em>Vence 6 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>20% OFF</strong>
+        <div><b>Moda e acessórios</b><span>Em produtos selecionados. Sem compra mínima. Desconto de até R$ 1.000,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>20% OFF</strong>
+        <div><b>Beleza e Cuidado Pessoal</b><span>Em produtos selecionados. Compra mínima R$ 299,09. Desconto de até R$ 100,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>20% OFF</strong>
+        <div><b>Casa, Móveis e Decoração</b><span>Em produtos selecionados. Sem compra mínima. Desconto de até R$ 1.000,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>20% OFF</strong>
+        <div><b>Eletrônicos, Áudio e Vídeo</b><span>Em produtos selecionados. Compra mínima R$ 69,09. Desconto de até R$ 15,00.</span><em>Vence 31 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>20% OFF</strong>
+        <div><b>Eletrônicos, Áudio e Vídeo</b><span>Em produtos selecionados. Sem compra mínima. Desconto de até R$ 1.000,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>15% OFF</strong>
+        <div><b>Mais Categorias</b><span>Em produtos de Magistralgroupstore. Compra mínima R$ 100,00. Desconto de até R$ 150,00.</span><em>Vence 31 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>15% OFF</strong>
+        <div><b>Mais Categorias</b><span>Em produtos de Lamaq. Compra mínima R$ 866,00. Desconto de até R$ 130,00.</span><em>Vence 31 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>15% OFF</strong>
+        <div><b>Entretenimento</b><span>Em produtos de Lamaq. Compra mínima R$ 866,00. Desconto de até R$ 130,00.</span><em>Vence 31 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>15% OFF</strong>
+        <div><b>Alimentos e Bebidas</b><span>Em produtos selecionados. Compra mínima R$ 79,09. Desconto de até R$ 100,00.</span><em>Vence 31 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>15% OFF</strong>
+        <div><b>Alimentos e Bebidas</b><span>Em produtos selecionados. Compra mínima R$ 100,00. Desconto de até R$ 50,00.</span><em>Vence 31 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>15% OFF</strong>
+        <div><b>Beleza e Cuidado Pessoal</b><span>Em produtos selecionados. Compra mínima R$ 9,09. Desconto de até R$ 100,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>12% OFF</strong>
+        <div><b>Eletrônicos, Áudio e Vídeo</b><span>Em produtos de Web Continental. Sem compra mínima. Desconto de até R$ 10.000,00.</span><em>Vence 31 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>12% OFF</strong>
+        <div><b>Esportes e Fitness</b><span>Em produtos selecionados. Compra mínima R$ 99,00. Desconto de até R$ 30,00.</span><em>Vence 6 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>12% OFF</strong>
+        <div><b>Moda e acessórios</b><span>Em produtos selecionados. Compra mínima R$ 99,00. Desconto de até R$ 30,00.</span><em>Vence 6 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>12% OFF</strong>
+        <div><b>Beleza e Cuidado Pessoal</b><span>Em produtos selecionados. Sem compra mínima. Desconto de até R$ 30,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>10% OFF</strong>
+        <div><b>Casa, Móveis e Decoração</b><span>Em produtos selecionados. Compra mínima R$ 99,00. Desconto de até R$ 100,00.</span><em>Está esgotando!</em></div>
+      </li>
+      </ul>
+    </div>
+  </details>
+  <div class="filtros" id="filtros" hidden>
+    <input type="search" id="busca" name="busca" aria-label="Buscar nas ofertas" placeholder="Buscar: tênis, perfume, air fryer…" autocomplete="off" enterkeyhint="search">
+    <div class="chips" role="group" aria-label="Filtrar ofertas">
+        <button type="button" data-filtro="todas" data-loja="" aria-pressed="true">Todas <span>74</span></button>
+        <button type="button" data-filtro="mercado-livre" data-loja="Mercado Livre" aria-pressed="false">Mercado Livre <span>56</span></button>
+        <button type="button" data-filtro="com-cupom" data-loja="" aria-pressed="false">Com cupom <span>14</span></button>
+        <button type="button" data-filtro="amazon" data-loja="Amazon" aria-pressed="false">Amazon <span>18</span></button>
+    </div>
+  </div>
+  <p class="status"><span id="quantas" aria-live="polite">74 ofertas</span>. Página atualizada em <time datetime="2026-12-19T17:00:01.392Z">19/12 às 14:00</time>, horário de Brasília.</p>
+  <ul class="lista" id="lista">
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="lady million fabulous rabanne feminino edp 80ml mercado livre edjkf88">
+      <article>
+        <div class="foto"><img src="img/ofr_f8b950b684.webp" alt="" width="360" height="360" fetchpriority="high" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEIRO DE MULHER RICA 💰</p>
+          <h2>Lady Million Fabulous Rabanne Feminino Edp 80ml</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 13:52</p>
+          <p class="cupom">Cupom <strong translate="no">EDJKF88</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">18% abaixo</span>
+            <span class="de">De <s>R$ 479,90</s></span>
+          </span>
+          <span class="por">R$ 395,25</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/lady-million-fabulous-rabanne-feminino-edp-80ml/p/MLB34811983?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 8 potes hermetico starhouse mantimentos quadrado cozinha super vedacao lavavel livre de bpa transparente mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_adf8f26078.webp" alt="" width="360" height="360" fetchpriority="high" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE BICHINHO NO MACARRÃO 🐛</p>
+          <h2>Kit 8 Potes Hermético Starhouse Mantimentos Quadrado Cozinha Super Vedação Lavável Livre De Bpa Transparente</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 13:41</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">26% abaixo</span>
+            <span class="de">De <s>R$ 79,90</s></span>
+          </span>
+          <span class="por">R$ 59,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/kit-8-potes-hermetico-starhouse-mantimentos-quadrado-cozinha-super-vedacao-lavavel-livre-de-bpa-transparente/p/MLB74346039?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="coffee mais kit capsulas de cafe especial arara, classico, chapada de minas e sul de minas, compativeis com nespresso, 100% arabica, 40 caps amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_be155c21be.webp" alt="" width="360" height="360" fetchpriority="high" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA ACORDAR ATÉ SUA ALMA ☕</p>
+          <h2>Coffee Mais Kit Cápsulas De Café Especial Arara, Clássico, Chapada De Minas E Sul De Minas, Compatíveis Com Nespresso, 100% Arábica, 40 Cáps</h2>
+          <p class="origem">Amazon, enviada 19/12 às 13:30</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">18% abaixo</span>
+            <span class="de">De <s>R$ 59,90</s></span>
+          </span>
+          <span class="por">R$ 49,00</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0C4Z4D8DD?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="chave de impacto a bateria 21v bivolt brushless profissional mercado livre correaquiml25">
+      <article>
+        <div class="foto"><img src="img/ofr_17d2b0dcad.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">APERTE TUDO ANTES QUE CAIA 🛠️</p>
+          <h2>Chave De Impacto A Bateria 21v Bivolt Brushless Profissional</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 13:20</p>
+          <p class="cupom">Cupom <strong translate="no">CORREAQUIML25</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">20% abaixo</span>
+            <span class="de">De <s>R$ 139,90</s></span>
+          </span>
+          <span class="por">R$ 112,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/chave-de-impacto-a-bateria-atverce-300-nm-12-brushless-com-soquete/p/MLB77950516?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 6 pecas de roupa infantil menino masculino verao barato mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_fcdd24afbd.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SEU FILHO VAI SUAR TUDO ISSO 🏃‍♂️</p>
+          <h2>Kit 6 Peças De Roupa Infantil Menino Masculino Verão Barato</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 13:10</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">18% abaixo</span>
+            <span class="de">De <s>R$ 59,90</s></span>
+          </span>
+          <span class="por">R$ 49,00</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-5355418766-kit-6-pecas-de-roupa-infantil-menino-masculino-vero-barato-_JM?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="perfume rabanne olympea eau de parfum 80ml for women mercado livre meligarantehoje">
+      <article>
+        <div class="foto"><img src="img/ofr_adb16d965d.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEIROSO SEM GASTAR MUITO ✨</p>
+          <h2>Perfume Rabanne Olympea Eau De Parfum 80ml For Women</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 12:59</p>
+          <p class="cupom">Cupom <strong translate="no">MELIGARANTEHOJE</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">17% abaixo</span>
+            <span class="de">De <s>R$ 509,90</s></span>
+          </span>
+          <span class="por">R$ 421,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/perfume-rabanne-olympea-eau-de-parfum-80ml-for-women/p/MLB41178466?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="relogio technos masculino quartzo grafite 42mm aco resistente a agua mercado livre edjkf88">
+      <article>
+        <div class="foto"><img src="img/ofr_7a5d2d7581.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA NUNCA MAIS PERDER A HORA DO BOLETO ⌚</p>
+          <h2>Relógio Technos Masculino Quartzo Grafite 42mm Aço Resistente À Água</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 12:49</p>
+          <p class="cupom">Cupom <strong translate="no">EDJKF88</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">17% abaixo</span>
+            <span class="de">De <s>R$ 369,90</s></span>
+          </span>
+          <span class="por">R$ 306,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/relogio-technos-masculino-quartzo-grafite-42mm-aco-resistente-agua/p/MLB19563882?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="purificador de agua consul refrigerado natural e gelada com protecao antibacterias bivolt consul branco - cpb34asvna mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_03683f932f.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">ADEUS FILTRO DE BARRO DA TUPÃ 🧊</p>
+          <h2>Purificador De Água Consul refrigerado Natural E Gelada com proteção antibactérias Bivolt Consul Branco - CPB34ASVNA</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 12:29</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">15% abaixo</span>
+            <span class="de">De <s>R$ 559,90</s></span>
+          </span>
+          <span class="por">R$ 473,95</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/purificador-de-agua-consul-refrigerado-natural-e-gelada-com-protecao-antibacterias-bivolt-consul-branco-cpb34asvna/p/MLB23501697?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="aperitivo bitter campari 748ml amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_33c08cb7c4.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA SE TORNAR O AMIGO MAIS CHATO DO BAR 🥃</p>
+          <h2>Aperitivo Bitter Campari 748ml</h2>
+          <p class="origem">Amazon, enviada 19/12 às 12:18</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">36% abaixo</span>
+            <span class="de">De <s>R$ 69,90</s></span>
+          </span>
+          <span class="por">R$ 44,90</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0CPFJMNZB?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="notebook acer aspire go 15 ag15-51p-59sm intel core i5 120u 8gb ram 256gb ssd linux 15.3&quot; ips wuxga 1920 x 1200 mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_f9ae33e699.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA FINGIR QUE TRABALHA NO INSTA 💻</p>
+          <h2>Notebook Acer Aspire Go 15 AG15-51P-59SM Intel Core I5 120U 8GB RAM 256GB SSD Linux 15.3&quot; IPS WUXGA 1920 x 1200</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 12:08</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">50% abaixo</span>
+            <span class="de">De <s>R$ 6.099,00</s></span>
+          </span>
+          <span class="por">R$ 2.999,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/notebook-acer-aspire-go-15-ag15-51p-59sm-intel-core-i5-120u-8gb-ram-256gb-ssd-linux-153-ips-wuxga-1920-x-1200/p/MLB78838496?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="whey fort 3w 900g protein sabor baunilha - vitafor mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_519b73ef71.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA BATER O PONTO SEM SUAR NA ESTEIRA 🥤</p>
+          <h2>Whey Fort 3w 900g Protein Sabor Baunilha - Vitafor</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 11:57</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">50% abaixo</span>
+            <span class="de">De <s>R$ 373,00</s></span>
+          </span>
+          <span class="por">R$ 185,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/whey-fort-3w-900g-protein-sabor-baunilha-vitafor/p/MLB22336595?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="ventilador de parede mallory smart control, 140w, 127v amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_37b42522f0.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA SAIR VOANDO DA SALA 🌪️</p>
+          <h2>Ventilador de Parede Mallory Smart Control, 140W, 127V</h2>
+          <p class="origem">Amazon, enviada 19/12 às 11:46</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">27% abaixo</span>
+            <span class="de">De <s>R$ 249,90</s></span>
+          </span>
+          <span class="por">R$ 182,89</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0CX6C56MK?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="short 2 em 1 academia duplo bermuda masculina monster treino preto monster mercado livre exclusivonomeli">
+      <article>
+        <div class="foto"><img src="img/ofr_05f8e44aad.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA CORRER MAIS RÁPIDO DO EX 🏃‍♂️</p>
+          <h2>Short 2 Em 1 Academia Duplo Bermuda Masculina Monster Treino Preto Monster</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 11:39</p>
+          <p class="cupom">Cupom <strong translate="no">EXCLUSIVONOMELI</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">32% abaixo</span>
+            <span class="de">De <s>R$ 39,90</s></span>
+          </span>
+          <span class="por">R$ 27,00</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-6212249228-short-2-em-1-academia-duplo-bermuda-masculina-treino-monster-_JM?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="legend eau de toilette, montblanc 100ml amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_775bfbc2d3.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA CHEIRAR A RICO NO ÔNIBUS 🕺</p>
+          <h2>Legend Eau de Toilette, Montblanc 100ml</h2>
+          <p class="origem">Amazon, enviada 19/12 às 11:36</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">33% abaixo</span>
+            <span class="de">De <s>R$ 539,90</s></span>
+          </span>
+          <span class="por">R$ 359,99</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0050EB0Q4?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="mini carro eletrico infantil marcha frente/re 6v controle remoto bluetooth maxi rover maxi toys - rosa mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_ec8bc390b9.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CRIANÇA FELIZ, MÃE DESCANSADA! 🚗💨</p>
+          <h2>Mini Carro Elétrico Infantil Marcha Frente/Ré 6V Controle Remoto Bluetooth Maxi Rover Maxi Toys - ROSA</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 11:26</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">32% abaixo</span>
+            <span class="de">De <s>R$ 799,90</s></span>
+          </span>
+          <span class="por">R$ 539,99</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/mini-carro-eletrico-infantil-marcha-frentere-6v-controle-remoto-bluetooth-maxi-rover-maxi-toys-rosa/p/MLB67179820?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="tenis kappa pulse unissex academia caminhada mercado livre dhiebak">
+      <article>
+        <div class="foto"><img src="img/ofr_2a605d542a.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA NÃO IR TRABALHAR DESCALÇO 👟</p>
+          <h2>Tênis Kappa Pulse Unissex Academia Caminhada</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 11:15</p>
+          <p class="cupom">Cupom <strong translate="no">DHIEBAK</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">57% abaixo</span>
+            <span class="de">De <s>R$ 229,00</s></span>
+          </span>
+          <span class="por">R$ 97,74</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-5325422870-tnis-kappa-pulse-unissex-academia-caminhada-_JM?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="calca tactel jogger com elastano active wear void mercado livre soeconomia">
+      <article>
+        <div class="foto"><img src="img/ofr_1a8595492a.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA CORRER DA GORDURA OU DO BOLETO 🏃‍♂️</p>
+          <h2>Calça Tactel Jogger Com Elastano Active Wear Void</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 11:08</p>
+          <p class="cupom">Cupom <strong translate="no">SOECONOMIA</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">27% abaixo</span>
+            <span class="de">De <s>R$ 39,90</s></span>
+          </span>
+          <span class="por">R$ 29,00</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-3904422855-calca-tactel-jogger-com-elastano-active-wear-void-vero-_JM?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="ar condicionado split hi wall haier 9000 btu/h inverter frio active cool wi-fi hsqb-09rc1map branco 220v amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_c11d783c6c.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA SOBREVIVER AO CALOR 🥶</p>
+          <h2>Ar Condicionado Split Hi Wall Haier 9000 Btu/h Inverter Frio Active Cool Wi-fi Hsqb-09rc1map Branco 220v</h2>
+          <p class="origem">Amazon, enviada 19/12 às 11:04</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">17% abaixo</span>
+            <span class="de">De <s>R$ 1.579,90</s></span>
+          </span>
+          <span class="por">R$ 1.315,07</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0HCWX9FZX?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit com 2 parafusadeira com 4 baterias e maleta de acessorio mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_856d750ca0.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA PARAFUSAR ATÉ SEU EX-MARIDO 🪛</p>
+          <h2>Kit Com 2 Parafusadeira Com 4 Baterias E Maleta De Acessório</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 10:22</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">26% abaixo</span>
+            <span class="de">De <s>R$ 119,90</s></span>
+          </span>
+          <span class="por">R$ 88,90</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/parafusadeira-furadeira-tag-21v-max-bateria-sem-fio-amarelo-mandril-10mm/p/MLB62872115?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="jogo de panelas antiaderente 7 camadas 10 pecas kit cozinha com tampas de vidro, cacarolas, frigideiras fundas, fervedor leiteira e utensili mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_d44a753c33.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">OVO FRITO NÃO GRUDA NUNCA 🍳</p>
+          <h2>Jogo de Panelas Antiaderente 7 Camadas 10 Peças Kit Cozinha com Tampas de Vidro, Caçarolas, Frigideiras Fundas, Fervedor Leiteira e Utensíli</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 10:12</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">24% abaixo</span>
+            <span class="de">De <s>R$ 264,90</s></span>
+          </span>
+          <span class="por">R$ 199,90</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/jogo-de-panelas-antiaderente-7-camadas-10-pecas-kit-cozinha-com-tampas-de-vidro-cacarolas-frigideiras-fundas-fervedor-leiteira-e-utensilios-baunilha/p/MLB80554437?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="tenis kappa kontroll 2.0 masculino feminino corrida academia bege 42 mercado livre dhiebak">
+      <article>
+        <div class="foto"><img src="img/ofr_122179af63.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA CORRER OU FUGIR DO BOLETO 🏃‍♂️</p>
+          <h2>Tênis Kappa Kontroll 2.0 Masculino Feminino Corrida Academia Bege 42</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 10:05</p>
+          <p class="cupom">Cupom <strong translate="no">DHIEBAK</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">54% abaixo</span>
+            <span class="de">De <s>R$ 399,00</s></span>
+          </span>
+          <span class="por">R$ 182,00</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-5857442960-tnis-kappa-pulse-supra-unissex-de-corrida-conforto-_JM?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="mochila termica bolsa termica viagem espacosa bag comida trabalho bebida com alca cooler praia passeio azul marmita bebidas grande isotermic mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_53997849a8.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SEU ALMOÇO QUENTE, SUA BEBIDA GELADA! 🍻</p>
+          <h2>Mochila Térmica Bolsa Termica Viagem Espaçosa Bag Comida Trabalho Bebida Com Alça Cooler Praia Passeio Azul Marmita Bebidas Grande Isotérmic</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 09:40</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">30% abaixo</span>
+            <span class="de">De <s>R$ 59,90</s></span>
+          </span>
+          <span class="por">R$ 42,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/mochila-termica-bolsa-termica-viagem-espacosa-bag-comida-trabalho-bebida-com-alca-cooler-praia-passeio-azul-marmita-bebidas-grande-isotermica-lancheira-litros-impermeavel-premium-lfal/p/MLB69628125?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="lavadora de alta pressao karcher compacta 1.500 psi 1400w 300l/h com aplicador de detergente e lanca regulavel mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_aa41ae0899.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHUTA QUE É LAMA, KÄRCHER! 🚿</p>
+          <h2>Lavadora de Alta Pressão Kärcher Compacta 1.500 PSI 1400W 300L/h com Aplicador de Detergente e Lança Regulável</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 09:34</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">41% abaixo</span>
+            <span class="de">De <s>R$ 499,90</s></span>
+          </span>
+          <span class="por">R$ 293,55</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/lavadora-de-alta-pressao-krcher-compacta-1500-psi-1400w-300lh-com-aplicador-de-detergente-e-lanca-regulavel/p/MLB40583845?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="mixer power inox 3 em 1 600w elgin lunar 110v - mixer, triturador e batedor amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_4b581a4a6d.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PENTACOMPRA PRA BATER TUDO 🌪️</p>
+          <h2>Mixer Power Inox 3 Em 1 600w Elgin Lunar 110v - Mixer, Triturador E Batedor</h2>
+          <p class="origem">Amazon, enviada 19/12 às 09:19</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">22% abaixo</span>
+            <span class="de">De <s>R$ 129,90</s></span>
+          </span>
+          <span class="por">R$ 101,83</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B09VQ39F41?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 5 camisetas basica hering algodao masculina original mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_c7b6162aec.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE USAR CAMISA FURADA 👕</p>
+          <h2>Kit 5 Camisetas Básica Hering Algodão Masculina Original</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 09:09</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">19% abaixo</span>
+            <span class="de">De <s>R$ 154,90</s></span>
+          </span>
+          <span class="por">R$ 123,99</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-6448442404-kit-5-camisetas-basica-hering-algodo-masculina-original-_JM?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="extratora de sujeira portatil wap spot cleaner w3 borrifa esfrega e extrai 1450w de potencia e bico de autolimpeza mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_b6a68e0b2e.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SUA CASA TEM SEGREDOS. A WAP SABE. 🛋️</p>
+          <h2>Extratora de Sujeira Portátil WAP Spot Cleaner W3 Borrifa Esfrega e Extrai 1450W de Potência e Bico de Autolimpeza</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 09:03</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">48% abaixo</span>
+            <span class="de">De <s>R$ 1.011,00</s></span>
+          </span>
+          <span class="por">R$ 519,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/extratora-de-sujeira-portatil-wap-spot-cleaner-w3-borrifa-esfrega-e-extrai-1450w-de-potencia-e-bico-de-autolimpeza/p/MLB26797988?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="perfume feminino eau de parfum, fragrancia floral gourmand inebriante com iris nobre e baunilha, aroma de felicidade e feminilidade, la vie mercado livre 5% off ativando no anuncio">
+      <article>
+        <div class="foto"><img src="img/ofr_55035fbf45.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEIRO DE MULHER RICA 🌸</p>
+          <h2>Perfume Feminino Eau de Parfum, Fragrância Floral Gourmand Inebriante com Íris Nobre e Baunilha, Aroma de Felicidade e Feminilidade, La Vie</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 08:37</p>
+          <p class="cupom">Cupom <strong translate="no">5% OFF ATIVANDO NO ANÚNCIO</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">52% abaixo</span>
+            <span class="de">De <s>R$ 599,00</s></span>
+          </span>
+          <span class="por">R$ 286,51</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/perfume-feminino-eau-de-parfum-fragrancia-floral-gourmand-inebriante-com-iris-nobre-e-baunilha-aroma-de-felicidade-e-feminilidade-la-vie-est-belle-lancome-frasco-com-30ml/p/MLB5360656?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="jogo de panelas ceramico triplo inducao vitrex ecoglid 5 pecas cor baunilha mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_bcaa51aad9.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">FOGÃO CHORANDO DE ELEGÂNCIA 🍳</p>
+          <h2>Jogo De Panelas Cerâmico Triplo Indução Vitrex Ecoglid 5 Peças Cor Baunilha</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 08:33</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">64% abaixo</span>
+            <span class="de">De <s>R$ 699,00</s></span>
+          </span>
+          <span class="por">R$ 248,31</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/jogo-de-panelas-ceramico-triplo-inducao-vitrex-ecoglid-5-pecas-cor-baunilha/p/MLB67003545?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="camera externa tudo forte full hd protecao ip66 mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_8ba8bc4f60.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">OLHOS DE ÁGUIA PRA SUA CASA 🦅</p>
+          <h2>Câmera Externa Tudo Forte Full Hd Proteção Ip66</h2>
+          <p class="origem">Mercado Livre, enviada 19/12 às 08:27</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">33% abaixo</span>
+            <span class="de">De <s>R$ 79,90</s></span>
+          </span>
+          <span class="por">R$ 53,90</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/camera-externa-prova-dagua-smart-wifi-visao-noturna-hd/p/MLB22871293?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="hoverboard eletrico skate overboard bluetooth cor fogo gelo azul mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_c6e6fd3924.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PROIBIDO ANDAR A PÉ COM ESTE FOGO 🧊</p>
+          <h2>Hoverboard Elétrico Skate Overboard Bluetooth Cor Fogo Gelo Azul</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 22:55</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">22% abaixo</span>
+            <span class="de">De <s>R$ 799,00</s></span>
+          </span>
+          <span class="por">R$ 619,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/hoverboard-eletrico-skate-overboard-bluetooth-cor-fogo-gelo-azul/p/MLB65457691?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="boneco articulado blokees marvel infinity saga thor champion class 02 mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_7b18e037d3.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA DEIXAR O THOR CAÍDO NA SALA ⚡</p>
+          <h2>Boneco Articulado Blokees Marvel Infinity Saga Thor Champion Class 02</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 22:34</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">19% abaixo</span>
+            <span class="de">De <s>R$ 179,90</s></span>
+          </span>
+          <span class="por">R$ 144,90</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/boneco-articulado-blokees-marvel-infinity-saga-thor-champion-class-02/p/MLB63328937?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="micro-ondas mi41s inox espelhado painel integrado 31 litros electrolux mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_c13f32674f.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA ESQUENTAR SÓ SUA MARMITA 🍕</p>
+          <h2>Micro-ondas MI41S Inox Espelhado Painel Integrado 31 litros Electrolux</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 22:13</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">19% abaixo</span>
+            <span class="de">De <s>R$ 869,00</s></span>
+          </span>
+          <span class="por">R$ 700,84</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/micro-ondas-mi41s-inox-espelhado-painel-integrado-31-litros-electrolux/p/MLB18363110?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="smart tv 43 philco led roku tv dolby audio ptv43va4regb mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_d069efb3a6.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA VER A NOVELA DO SOFÁ DA COZINHA 📺</p>
+          <h2>Smart Tv 43 Philco Led Roku Tv Dolby Audio Ptv43va4regb</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 22:03</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">19% abaixo</span>
+            <span class="de">De <s>R$ 1.975,00</s></span>
+          </span>
+          <span class="por">R$ 1.599,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/smart-tv-43-philco-led-roku-tv-dolby-audio-ptv43va4regb/p/MLB43943869?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="jogo de panelas tramontina antiaderente turim 10 pc preto mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_41376bb318.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA FRITAR O OVO SEM CHORAR 🍳</p>
+          <h2>Jogo De Panelas Tramontina Antiaderente Turim 10 Pç Preto</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 21:52</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">20% abaixo</span>
+            <span class="de">De <s>R$ 438,93</s></span>
+          </span>
+          <span class="por">R$ 350,31</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/jogo-de-panelas-tramontina-antiaderente-turim-10-pc-preto/p/MLB32643222?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="micro-ondas electrolux branco 23l efficient me23b mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_7519e69aad.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">DERRETE ATÉ CORAÇÃO GELADO! 🍿</p>
+          <h2>Micro-ondas Electrolux Branco 23L Efficient ME23B</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 21:41</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">30% abaixo</span>
+            <span class="de">De <s>R$ 659,00</s></span>
+          </span>
+          <span class="por">R$ 457,71</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/micro-ondas-electrolux-branco-23l-efficient-me23b/p/MLB19617679?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="caixa de som portatil - jbl partybox encore essential 2 - jbl pro sound, ai sound boost, ate 15h de bateria - preta mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_0bba683599.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">VIZINHANÇA VAI TE AMAR HOJE 🔊</p>
+          <h2>Caixa De Som Portátil - Jbl Partybox Encore Essential 2 - Jbl Pro Sound, Ai Sound Boost, Até 15h De Bateria - preta</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 21:31</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">26% abaixo</span>
+            <span class="de">De <s>R$ 1.699,00</s></span>
+          </span>
+          <span class="por">R$ 1.256,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/caixa-de-som-portatil-jbl-partybox-encore-essential-2-jbl-pro-sound-ai-sound-boost-ate-15h-de-bateria-preta/p/MLB54470406?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="heineken cerveja lata 269ml pack 8 unidades amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_fc4ff12837.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">O BRINDE TÁ GARANTIDO 🥂 (+18)</p>
+          <h2>Heineken Cerveja Lata 269ml Pack 8 Unidades</h2>
+          <p class="origem">Amazon, enviada 18/12 às 21:20</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">25% abaixo</span>
+            <span class="de">De <s>R$ 39,90</s></span>
+          </span>
+          <span class="por">R$ 29,92</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0CMXWJL44?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="cooktop de inducao 4 zonas dako supreme 7200w 9 niveis touch preto mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_b3aa5a4dda.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">COZINHA MAIS RÁPIDA QUE SEU EX 🍳</p>
+          <h2>Cooktop de Indução 4 Zonas Dako Supreme 7200W 9 Níveis Touch Preto</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 21:10</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">50% abaixo</span>
+            <span class="de">De <s>R$ 1.919,00</s></span>
+          </span>
+          <span class="por">R$ 956,71</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/cooktop-de-inducao-4-zonas-dako-supreme-7200w-9-niveis-touch-preto/p/MLB80143805?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="smartphone motorola moto g max 5g 256gb 8gb ram camera principal 200mp + 8mp camera frontal 32mp tela 6.8&quot; bateria 5200 mah- azul claro mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_c9903ebd5a.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA TIRAR FOTO ATÉ DA ALMA! 📸</p>
+          <h2>Smartphone Motorola Moto G Max 5G 256GB 8GB RAM Câmera Principal 200MP + 8MP Câmera Frontal 32MP Tela 6.8&quot; Bateria 5200 mAh- Azul Claro</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 20:59</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">25% abaixo</span>
+            <span class="de">De <s>R$ 2.355,00</s></span>
+          </span>
+          <span class="por">R$ 1.762,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/smartphone-motorola-moto-g-max-5g-256gb-8gb-ram-camera-principal-200mp-8mp-camera-frontal-32mp-tela-68-bateria-5200-mah-azul-claro/p/MLB69700673?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="ssd kingston nv3 1tb m.2 2280 pcie 4.0 nvme 6000 mb/s mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_1164370be2.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">ADEUS TELA CONGELADA 💻🔥</p>
+          <h2>SSD Kingston NV3 1TB M.2 2280 PCIe 4.0 NVMe 6000 MB/s</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 20:48</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">40% abaixo</span>
+            <span class="de">De <s>R$ 1.799,00</s></span>
+          </span>
+          <span class="por">R$ 1.078,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/ssd-kingston-nv3-1tb-m2-2280-pcie-40-nvme-6000-mbs/p/MLB39766120?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="power bank 20.000mah 22.5w carga rapida com display digital carregador portatil carga rapida premium compativel com todos os smartphonees ip mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_08b1064d04.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE BATERIA VAZIA NO ROLE 🔋</p>
+          <h2>Power Bank 20.000mAh 22.5W Carga Rápida Com Display Digital Carregador Portátil Carga Rápida Premium Compatível Com Todos Os Smartphonees Ip</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 20:37</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">34% abaixo</span>
+            <span class="de">De <s>R$ 109,90</s></span>
+          </span>
+          <span class="por">R$ 72,90</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/power-bank-20000mah-225w-carga-rapida-com-display-digital-carregador-portatil-carga-rapida-premium-compativel-com-todos-os-celulares-iphone-android-ios-apple-xiaomi-lg-samsung-motorola-marca-davely/p/MLB61496034?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="hidratante facial em gel nivea, 7 em 1, 100g amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_8a9e095327.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARECER UMA UVAS PASSAS NUNCA MAIS 🍇</p>
+          <h2>Hidratante Facial Em Gel Nivea, 7 Em 1, 100g</h2>
+          <p class="origem">Amazon, enviada 18/12 às 20:26</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">36% abaixo</span>
+            <span class="de">De <s>R$ 39,90</s></span>
+          </span>
+          <span class="por">R$ 25,49</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B08N2GHTN6?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="torneira lavatorio banheiro bica movel abs ¼ v. c-72 (1095) sulforce mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_5a64fcce80.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE LAVAR A CARA NO ESCURO 🚰</p>
+          <h2>Torneira Lavatório Banheiro Bica Móvel Abs ¼ V. C-72 (1095) Sulforce</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 20:16</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">30% abaixo</span>
+            <span class="de">De <s>R$ 29,90</s></span>
+          </span>
+          <span class="por">R$ 20,79</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/torneira-lavatorio-banheiro-bica-movel-abs-v-c-72-1095-sulforce/p/MLB34379313?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="ventilador de coluna mallory eolo 126w, silencioso, helice de 6 pas, grade especial em sistema ts, maxima vazao e minimo ruido – pr-gf- 127v amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_c83ec17cd7.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA OS DIAS QUE O CALOR TA PEDI-LO SOCORRO 🌬️</p>
+          <h2>Ventilador De Coluna Mallory Éolo 126w, Silencioso, Hélice De 6 Pás, Grade Especial Em Sistema Ts, Máxima Vazão E Mínimo Ruído – Pr-gf- 127v</h2>
+          <p class="origem">Amazon, enviada 18/12 às 20:05</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">18% abaixo</span>
+            <span class="de">De <s>R$ 189,90</s></span>
+          </span>
+          <span class="por">R$ 154,99</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0BTQR3WGX?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="micro-ondas 20l preto mastercook midea mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_d99ab9eaee.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA ESQUENTAR SÓ O PIZZA DE ONTEM 🍕</p>
+          <h2>Micro-ondas 20l Preto Mastercook Midea</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 19:55</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">19% abaixo</span>
+            <span class="de">De <s>R$ 569,00</s></span>
+          </span>
+          <span class="por">R$ 459,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/micro-ondas-20l-preto-mastercook-midea/p/MLB61378955?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="vo2 protein bar chocolate - 12un amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_54597a31a9.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">DEVORA ESSE CHOCOLATE SEM CULPA 🍫</p>
+          <h2>Vo2 Protein Bar Chocolate - 12un</h2>
+          <p class="origem">Amazon, enviada 18/12 às 19:44</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">30% abaixo</span>
+            <span class="de">De <s>R$ 59,90</s></span>
+          </span>
+          <span class="por">R$ 42,12</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B07L5VF41Y?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="impressora multifuncional l4360 wi-fi ecotank epson mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_7b1e236e88.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA QUEM ODEIA GASTAR COM TINTA 🖨️</p>
+          <h2>Impressora Multifuncional L4360 Wi-fi Ecotank Epson</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 19:34</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">36% abaixo</span>
+            <span class="de">De <s>R$ 2.382,00</s></span>
+          </span>
+          <span class="por">R$ 1.530,44</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/impressora-multifuncional-l4360-wi-fi-ecotank-epson/p/MLB65436824?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="smartphone samsung galaxy a36 5g 128gb 6gb ram camera tripla de ate 50mp selfie de 12mp ip67 super amoled 6.7&#39;&#39; nfc recursos ai android e se mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_24c3cd4840.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">FOTO TRES VEZES MAIS NITIDA QUE O BOLETO 📱</p>
+          <h2>Smartphone Samsung Galaxy A36 5g 128gb 6gb Ram Câmera Tripla De Até 50mp Selfie De 12mp Ip67 Super Amoled 6.7&#39;&#39; Nfc Recursos Ai Android E Se</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 19:23</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">38% abaixo</span>
+            <span class="de">De <s>R$ 2.212,00</s></span>
+          </span>
+          <span class="por">R$ 1.367,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/smartphone-samsung-galaxy-a36-5g-128gb-6gb-ram-camera-tripla-de-ate-50mp-selfie-de-12mp-ip67-super-amoled-67-nfc-recursos-ai-android-e-seguranca-snapdragon-violeta/p/MLB47113437?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="processador de alimentos philco pmn04a 420w com jarra 500ml funcao pulsar e trava de seguranca preto 220v amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_ebdf40c36a.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">ODEIA CHORAR CORTANDO CEBOLA? 🧅</p>
+          <h2>Processador de Alimentos Philco PMN04A 420W com Jarra 500ml Função Pulsar e Trava de Segurança Preto 220V</h2>
+          <p class="origem">Amazon, enviada 18/12 às 19:13</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">42% abaixo</span>
+            <span class="de">De <s>R$ 179,90</s></span>
+          </span>
+          <span class="por">R$ 105,22</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0F3ZMZ45P?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="camera instantanea fujifilm instax mini 12 branca mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_8f877253aa.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA QUEM ODEIA ESPERAR O REVELAR 📸</p>
+          <h2>Câmera instantânea Fujifilm Instax Mini 12 branca</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 19:02</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">52% abaixo</span>
+            <span class="de">De <s>R$ 889,00</s></span>
+          </span>
+          <span class="por">R$ 425,30</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/camera-instantanea-fujifilm-instax-mini-12-branca/p/MLB27360661?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="aspirador vertical britania bas1295p 1250w preto mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_cf774b25a0.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA O PÓ QUE SUA VASSOURA IGNORA 🧹</p>
+          <h2>Aspirador Vertical Britânia BAS1295P 1250W Preto</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 18:52</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">38% abaixo</span>
+            <span class="de">De <s>R$ 234,29</s></span>
+          </span>
+          <span class="por">R$ 144,90</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/aspirador-vertical-britania-bas1295p-1250w-preto/p/MLB25363151?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="smartwatch huawei band 10 caixa de polimeros duraveis analise do sono em nivel profissional assistente de bem-estar emocional relogio smartw mercado livre melimaistemtec">
+      <article>
+        <div class="foto"><img src="img/ofr_076fd33efd.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA DORMIR ATÉ DE SEGUNDA-FEIRA 😴</p>
+          <h2>Smartwatch Huawei Band 10 Caixa De Polímeros Duráveis Análise Do Sono Em Nível Profissional Assistente De Bem-estar Emocional Relógio Smartw</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 18:41</p>
+          <p class="cupom">Cupom <strong translate="no">MELIMAISTEMTEC</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">19% abaixo</span>
+            <span class="de">De <s>R$ 219,90</s></span>
+          </span>
+          <span class="por">R$ 177,39</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/smartwatch-huawei-band-10-caixa-de-polimeros-duraveis-analise-do-sono-em-nivel-profissional-assistente-de-bem-estar-emocional-relogio-smartwatch-compativel-com-android-e-ios-preto/p/MLB46202402?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="perfume banderas the secret absolu eau de parfum 100 ml mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_6b7652a05a.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEIRO DE GOLPE DA LOTERIA 💸</p>
+          <h2>Perfume Banderas The Secret Absolu Eau De Parfum 100 Ml</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 18:30</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">21% abaixo</span>
+            <span class="de">De <s>R$ 139,90</s></span>
+          </span>
+          <span class="por">R$ 111,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/perfume-banderas-the-secret-absolu-eau-de-parfum-100-ml/p/MLB38135756?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="lavadora de alta pressao karcher portatil 1500 psi/libras 1400w 300 l/h com aplicador de detergente 220v mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_f98e322560.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE ESFREGAR O CHÃO JOELHO NO CHÃO 🧼</p>
+          <h2>Lavadora De Alta Pressão Kärcher Portátil 1500 psi/libras 1400w 300 L/h com aplicador de detergente 220v</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 18:09</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">65% abaixo</span>
+            <span class="de">De <s>R$ 790,90</s></span>
+          </span>
+          <span class="por">R$ 275,40</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/lavadora-de-alta-pressao-krcher-portatil-1500-psilibras-1400w-300-lh-com-aplicador-de-detergente-220v/p/MLB43403294?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 3 calca jeans masculina slim fit lycra direto da fabrica mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_f8fef083f7.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA QUEM NÃO CABE MAIS NA CALÇA 97 👖</p>
+          <h2>Kit 3 Calça Jeans Masculina Slim Fit Lycra Direto Da Fabrica</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 17:59</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">60% abaixo</span>
+            <span class="de">De <s>R$ 299,99</s></span>
+          </span>
+          <span class="por">R$ 119,99</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-1972946124-kit-3-calca-jeans-masculina-slim-fit-lycra-direto-da-fabrica-_JM?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="air fryer oven philco 16l digital com visor paf16c mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_690aa20b33.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA ASSAR UM BOI INTEIRO 🍖</p>
+          <h2>Air Fryer Oven Philco 16L Digital com Visor PAF16C</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 17:48</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">31% abaixo</span>
+            <span class="de">De <s>R$ 623,96</s></span>
+          </span>
+          <span class="por">R$ 429,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/air-fryer-oven-philco-16l-digital-com-visor-paf16c/p/MLB66787599?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="cafe orfeu japy em graos 250g amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_0194bcbfae.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA SOBREVIVER À SEGUNDA-FEIRA ☕</p>
+          <h2>Café Orfeu Japy Em Grãos 250g</h2>
+          <p class="origem">Amazon, enviada 18/12 às 17:37</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">30% abaixo</span>
+            <span class="de">De <s>R$ 49,90</s></span>
+          </span>
+          <span class="por">R$ 34,99</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0CPQZ2H47?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="jogo de panelas punho destacavel, ceramica conjunto de panelas, conjuntos de panela kit e frigideira antiaderentes, compativel inducao, 18 p amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_931810b447.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">GUARDAR TUDO É ARTE! 🍳</p>
+          <h2>Jogo de Panelas Punho Destacável, Ceramica Conjunto de Panelas, Conjuntos de Panela Kit e Frigideira Antiaderentes, Compatível Indução, 18 P</h2>
+          <p class="origem">Amazon, enviada 18/12 às 17:27</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">17% abaixo</span>
+            <span class="de">De <s>R$ 339,90</s></span>
+          </span>
+          <span class="por">R$ 281,19</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0DFM3DK74?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="conjunto 3 bowls aco inox com tampa, tigelas multiuso para cozinha kit 3 amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_ed1163405b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA GUARDAR ATÉ O AR REBATE 🥣</p>
+          <h2>Conjunto 3 Bowls Aço Inox com Tampa, Tigelas Multiuso para Cozinha Kit 3</h2>
+          <p class="origem">Amazon, enviada 18/12 às 17:17</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">19% abaixo</span>
+            <span class="de">De <s>R$ 69,90</s></span>
+          </span>
+          <span class="por">R$ 56,90</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0H2C2XH56?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="whiskey bourbon americano jim beam cereja 1l amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_e9d0e8b5f7.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA TOMAR QUANDO A DIETA FOI DE RALO 🍒</p>
+          <h2>Whiskey Bourbon Americano Jim Beam Cereja 1l</h2>
+          <p class="origem">Amazon, enviada 18/12 às 17:06</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">24% abaixo</span>
+            <span class="de">De <s>R$ 99,90</s></span>
+          </span>
+          <span class="por">R$ 75,90</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0DTKD3PMB?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="locao hidratante corporal 3 ceramidas hidratacao 120h cerave 473ml mercado livre 15% off ativando no anuncio">
+      <article>
+        <div class="foto"><img src="img/ofr_a13b9a5b88.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA SUMIR COM A CASPA DA CANELA 🦵</p>
+          <h2>Loção Hidratante Corporal 3 Ceramidas Hidratação 120h CeraVe 473ml</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 16:56</p>
+          <p class="cupom">Cupom <strong translate="no">15% OFF ATIVANDO NO ANÚNCIO</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">35% abaixo</span>
+            <span class="de">De <s>R$ 143,90</s></span>
+          </span>
+          <span class="por">R$ 92,99</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473ml/p/MLB21361292?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="amaciante de roupa concentrado downy brisa suave, 1,5l amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_7bfbe64b91.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">ROUPA MACIA QUE DÁ GOSTO DE ABRAÇAR 🧸</p>
+          <h2>Amaciante De Roupa Concentrado Downy Brisa Suave, 1,5l</h2>
+          <p class="origem">Amazon, enviada 18/12 às 16:45</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">18% abaixo</span>
+            <span class="de">De <s>R$ 29,90</s></span>
+          </span>
+          <span class="por">R$ 24,54</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0CTJ2BTBZ?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="perfume rabanne olympea parfum 80ml feminino mercado livre vsuiken">
+      <article>
+        <div class="foto"><img src="img/ofr_5ee853c4af.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEIRO DE QUEM MANDA EM TUDO 👑</p>
+          <h2>Perfume Rabanne Olympéa Parfum 80ml Feminino</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 16:25</p>
+          <p class="cupom">Cupom <strong translate="no">VSUIKEN</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">18% abaixo</span>
+            <span class="de">De <s>R$ 539,90</s></span>
+          </span>
+          <span class="por">R$ 442,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/perfume-rabanne-olympea-parfum-80ml-feminino/p/MLB36240047?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="perfume jean paul gaultier le male elixir parfum 75 ml masculino mercado livre vsuiken">
+      <article>
+        <div class="foto"><img src="img/ofr_61d6cb4586.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PERIGO DE DESMAIO NA RUA 🥵</p>
+          <h2>Perfume Jean Paul Gaultier Le Male Elixir Parfum 75 ml Masculino</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 16:14</p>
+          <p class="cupom">Cupom <strong translate="no">VSUIKEN</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">18% abaixo</span>
+            <span class="de">De <s>R$ 479,90</s></span>
+          </span>
+          <span class="por">R$ 394,90</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/perfume-jean-paul-gaultier-le-male-elixir-parfum-75-ml-masculino/p/MLB24630800?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="positivo vision tab 10 com capa teclado 4gb ram 128gb armazenamento, octa-core, 5+ 13mp, bateria 6000mah, tela 10.1“ hd, wifi ac e 4g, full mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_1b6839d25b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA QUEM ODEIA DIGITAR NO CELULAR ⌨️</p>
+          <h2>Positivo Vision Tab 10 com Capa Teclado 4GB RAM 128GB Armazenamento, Octa-Core, 5+ 13MP, Bateria 6000mAh, Tela 10.1“ HD, Wifi AC e 4G, Full</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 16:03</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">37% abaixo</span>
+            <span class="de">De <s>R$ 1.475,00</s></span>
+          </span>
+          <span class="por">R$ 916,74</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/positivo-vision-tab-10-com-capa-teclado-4gb-ram-128gb-armazenamento-octa-core-5-13mp-bateria-6000mah-tela-101-hd-wifi-ac-e-4g-full-lamination-preto/p/MLB31541424?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="tablet android 15 hancdon tab kit completo ram 16gb 512gb 11.6&#39;&#39; hd tela apoia wifi 2,4/4g/5g dual sim bateria 8800mah com caneta+teclado e mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_3af1c81572.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA QUEM TEM PREGUIÇA DE ABRIR O NOTEBOOK 💻</p>
+          <h2>Tablet Android 15 Hancdon Tab Kit Completo Ram 16gb 512gb 11.6&#39;&#39; Hd Tela Apoia Wifi 2,4/4g/5g Dual Sim Bateria 8800mah Com Caneta+teclado E</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 15:53</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">67% abaixo</span>
+            <span class="de">De <s>R$ 2.469,00</s></span>
+          </span>
+          <span class="por">R$ 799,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/tablet-android-15-hancdon-tab-kit-completo-ram-16gb-512gb-116-hd-tela-apoia-wifi-244g5g-dual-sim-bateria-8800mah-com-canetateclado-e-mouse-profissional-estudo-trabalho-jogos-2-em-1-tablets-pc/p/MLB60066510?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="moedor de cafe di grano, marrom, 110v, cadence amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_a69598741b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SEU CAFÉ EM PÓ VAI CHORAR DE INVEJA ☕</p>
+          <h2>Moedor De Café Di Grano, Marrom, 110v, Cadence</h2>
+          <p class="origem">Amazon, enviada 18/12 às 15:31</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">19% abaixo</span>
+            <span class="de">De <s>R$ 99,90</s></span>
+          </span>
+          <span class="por">R$ 80,90</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B076HZQQ9X?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="camisa linho branca manga longa bata social masculina mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_8e17cf0d3b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA FUGIR DO CALOR COM CLASSE 👔</p>
+          <h2>Camisa Linho Branca Manga Longa Bata Social Masculina</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 15:21</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">25% abaixo</span>
+            <span class="de">De <s>R$ 89,90</s></span>
+          </span>
+          <span class="por">R$ 67,00</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-3952612649-camisa-linho-branca-manga-longa-bata-social-masculina-vero-_JM?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="conjunto masculino camiseta basica bermuda tactel mauricinho mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_2742217339.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">GUARDA-ROUPA RENOVADO 👗</p>
+          <h2>Conjunto Masculino Camiseta Básica Bermuda Tactel Mauricinho</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 15:11</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">26% abaixo</span>
+            <span class="de">De <s>R$ 79,90</s></span>
+          </span>
+          <span class="por">R$ 59,00</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-4141524543-conjunto-menino-camiseta-bermuda-juvenil-moletinho-brinde-_JM?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="skate eletrico hoverboard polegadas 6.5 rosa camuflado brinovar mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_209d68015c.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">P/ NÃO ANDAR A PÉ ATÉ A PADOCA 🛹</p>
+          <h2>Skate Elétrico Hoverboard Polegadas 6.5 Rosa Camuflado Brinovar</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 15:00</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">45% abaixo</span>
+            <span class="de">De <s>R$ 998,00</s></span>
+          </span>
+          <span class="por">R$ 539,11</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/skate-eletrico-hoverboard-polegadas-65-rosa-camuflado-brinovar/p/MLB27150263?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="camera inteligente resistente a chuva e poeira im7 s branca intelbras mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_2ff6e80d70.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">O FOFOMÊTRO DA VIZINHANÇA ATIVADO 👀</p>
+          <h2>Câmera Inteligente Resistente a Chuva e Poeira iM7 S Branca Intelbras</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 14:49</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">25% abaixo</span>
+            <span class="de">De <s>R$ 352,00</s></span>
+          </span>
+          <span class="por">R$ 263,03</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/camera-inteligente-resistente-a-chuva-e-poeira-im7-s-branca-intelbras/p/MLB40230034?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="cooktop de inducao itatiaia master 4q 220v - preto mercado livre melimaistemtec">
+      <article>
+        <div class="foto"><img src="img/ofr_a0d3aef08d.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SEU MICRO-ONDAS JÁ CHOROU SAUDADES 🍳</p>
+          <h2>Cooktop De Indução Itatiaia Master 4q 220v - Preto</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 14:39</p>
+          <p class="cupom">Cupom <strong translate="no">MELIMAISTEMTEC</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">25% abaixo</span>
+            <span class="de">De <s>R$ 899,90</s></span>
+          </span>
+          <span class="por">R$ 674,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/cooktop-de-inducao-itatiaia-master-4q-220v-preto/p/MLB43253853?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="ventilador britania 2 em 1 turbo 55w protect 30 six mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_5072e38e9c.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA MATAR O CALOR DO DIA A DIA 🌪️</p>
+          <h2>Ventilador Britânia 2 Em 1 Turbo 55w Protect 30 Six</h2>
+          <p class="origem">Mercado Livre, enviada 18/12 às 14:18</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">21% abaixo</span>
+            <span class="de">De <s>R$ 169,90</s></span>
+          </span>
+          <span class="por">R$ 133,59</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/ventilador-britania-2-em-1-turbo-55w-protect-30-six/p/MLB14332417?matt_word=ji20261121085409694&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="[regional] max titanium top whey bar 12 unidades de 41g (chocolate com avela) amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_4f1742f18f.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA BURLAR A FOME DE LEÃO 🦁</p>
+          <h2>[Regional] Max Titanium Top Whey Bar 12 Unidades De 41g (chocolate Com Avelã)</h2>
+          <p class="origem">Amazon, enviada 18/12 às 14:07</p>
+          
+        </div>
+        <div class="valor">
+          <span class="antes">
+            <span class="queda">20% abaixo</span>
+            <span class="de">De <s>R$ 69,90</s></span>
+          </span>
+          <span class="por">R$ 55,94</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0B321TDNX?tag=obaixouja-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+  </ul>
+  <div class="lista nada" id="nada" hidden>Nenhuma oferta de hoje combina com essa busca.<br><button type="button" id="limpar">Ver todas as ofertas</button></div>
+</main>
+<footer class="rodape">
+  <div class="largura">
+    <p>Preço e estoque mudam rápido. O valor mostrado é o do momento em que a oferta foi enviada; confira na loja antes de comprar.</p>
+    <p>Quando você compra por um link nosso, a loja nos paga uma comissão e você não paga nada a mais. Como associado da Amazon, o Baixou Já ganha com compras qualificadas.</p>
+    <p>As mesmas ofertas em formato de dados: <a href="ofertas.json">ofertas.json</a></p>
+  </div>
+</footer>
+<script>
+(function () {
+  var barra = document.getElementById("filtros"), lista = document.getElementById("lista");
+  if (!lista) return;
+  var busca = document.getElementById("busca"), quantas = document.getElementById("quantas"), nada = document.getElementById("nada");
+  var itens = [].slice.call(lista.children), botoes = [].slice.call(barra.querySelectorAll("button"));
+  var atual = botoes[0];
+  barra.hidden = false;
+  function limpo(t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(); }
+  function aplicar() {
+    var termos = limpo(busca.value).split(/s+/), loja = atual.dataset.loja, soCupom = atual.dataset.filtro === "com-cupom", n = 0;
+    itens.forEach(function (li) {
+      var ok = (!loja || li.dataset.loja === loja) && (!soCupom || li.dataset.cupom === "1") && termos.every(function (t) { return li.dataset.busca.indexOf(t) >= 0; });
+      li.hidden = !ok;
+      if (ok) n++;
+    });
+    quantas.textContent = n + (n === 1 ? " oferta" : " ofertas");
+    lista.hidden = n === 0;
+    nada.hidden = n > 0;
+  }
+  function escolher(b) {
+    atual = b;
+    botoes.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    aplicar();
+  }
+  function doEndereco() {
+    var id = location.hash.slice(1);
+    var b = botoes.filter(function (x) { return x.dataset.filtro === id; })[0];
+    if (b) escolher(b);
+  }
+  botoes.forEach(function (b) {
+    b.addEventListener("click", function () {
+      escolher(b);
+      history.replaceState(null, "", b === botoes[0] ? location.pathname : "#" + b.dataset.filtro);
+      if (barra.getBoundingClientRect().top <= 0) window.scrollTo(0, barra.offsetTop);
+    });
+  });
+  busca.addEventListener("input", aplicar);
+  document.getElementById("limpar").addEventListener("click", function () { busca.value = ""; botoes[0].click(); });
+  window.addEventListener("hashchange", doEndereco);
+  doEndereco();
+})();
+</script>
+</body>
+</html>
