@@ -92,6 +92,22 @@ a:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border
 .rodape { padding: 0 0 40px; color: var(--apagado); font-size: 0.875rem; }
 .rodape p { margin: 0 0 8px; max-width: 46em; }
 
+.balao { position: fixed; z-index: 3; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); width: fit-content; max-width: calc(100% - 24px); margin: 0 auto; display: flex; align-items: center; border-radius: 999px; background: #42e598; color: #032d22; box-shadow: 0 0 0 2px #fff, 0 10px 28px rgba(7, 18, 51, 0.32); animation: balao-sobe 0.22s ease-out; }
+.balao-ir { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 52px; padding: 0 4px 0 18px; border-radius: 999px 0 0 999px; font: 700 clamp(0.8125rem, 4.1vw, 1rem)/1.15 var(--titulo); text-decoration: none; }
+.balao-ir svg { flex: none; width: 24px; height: 24px; }
+.balao-ir span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.balao-fechar { flex: none; display: grid; place-items: center; width: 48px; height: 52px; padding: 0; border: 0; border-radius: 0 999px 999px 0; background: none; color: inherit; cursor: pointer; }
+.balao-fechar svg { box-sizing: content-box; width: 14px; height: 14px; padding: 8px; border-radius: 50%; background: rgba(3, 45, 34, 0.12); }
+.balao-ir:hover span { text-decoration: underline; }
+.balao-fechar:hover svg { background: rgba(3, 45, 34, 0.24); }
+.balao a:focus-visible, .balao button:focus-visible { outline: 3px solid var(--fundo-topo); outline-offset: 2px; }
+@keyframes balao-sobe { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .balao { animation: none; } }
+.com-balao { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+.com-balao .rodape { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+@media (max-width: 359px) { .balao-ir { gap: 7px; padding-left: 14px; } .balao-fechar { width: 44px; } }
+@media print { .balao { display: none; } }
+
 @media (min-width: 720px) {
   .cupons ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
   .oferta article { grid-template-columns: 116px 1fr 190px; gap: 0 20px; padding: 20px 22px; align-items: center; }
@@ -125,6 +141,22 @@ a:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border
       <ul>
       <li>
         <strong>40% OFF</strong>
+        <div><b>Entretenimento</b><span>Em produtos de Multifitnessequipamentosloja. Compra mínima R$ 19,00. Desconto de até R$ 150,00.</span><em>Vence 4 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>40% OFF</strong>
+        <div><b>Esportes e Fitness</b><span>Em produtos de Noxfit. Compra mínima R$ 150,00. Desconto de até R$ 1.000,00.</span><em>Vence 3 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>40% OFF</strong>
+        <div><b>Entretenimento</b><span>Em produtos de Noxfit. Compra mínima R$ 150,00. Desconto de até R$ 1.000,00.</span><em>Vence 3 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>40% OFF</strong>
+        <div><b>Esportes e Fitness</b><span>Em produtos de Multifitnessequipamentosloja. Compra mínima R$ 19,00.</span><em>Vence 4 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>40% OFF</strong>
         <div><b>Brinquedos, Hobbies e Bebês</b><span>Em produtos selecionados. Compra mínima R$ 10,00. Desconto de até R$ 1.000,00.</span><em>Vence 31 de dezembro</em></div>
       </li>
       <li>
@@ -133,15 +165,7 @@ a:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border
       </li>
       <li>
         <strong>30% OFF</strong>
-        <div><b>Mais de 10%</b><span>Em produtos selecionados. Sem compra mínima. Desconto de até R$ 10.000,00.</span></div>
-      </li>
-      <li>
-        <strong>30% OFF</strong>
-        <div><b>Alimentos e Bebidas</b><span>Em produtos selecionados. Compra mínima R$ 20,00. Desconto de até R$ 100,00.</span><em>Vence 31 de dezembro</em></div>
-      </li>
-      <li>
-        <strong>30% OFF</strong>
-        <div><b>Casa, Móveis e Decoração</b><span>Em produtos selecionados. Sem compra mínima. Desconto de até R$ 10.000,00.</span></div>
+        <div><b>Alimentos e Bebidas</b><span>Em produtos selecionados. Compra mínima R$ 20,00. Desconto de até R$ 100,00.</span><em>Vence 15 de janeiro</em></div>
       </li>
       <li>
         <strong>30% OFF</strong>
@@ -164,44 +188,20 @@ a:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border
         <div><b>Beleza e Cuidado Pessoal</b><span>Em produtos selecionados. Compra mínima R$ 999,00. Desconto de até R$ 350,00.</span><em>Vence 31 de dezembro</em></div>
       </li>
       <li>
-        <strong>25% OFF</strong>
-        <div><b>Esportes e Fitness</b><span>Em produtos selecionados. Compra mínima R$ 79,00. Desconto de até R$ 30,00.</span><em>Vence 6 de janeiro</em></div>
+        <strong>20% OFF</strong>
+        <div><b>Beleza e Cuidado Pessoal</b><span>Em produtos selecionados. Compra mínima R$ 249,09. Desconto de até R$ 100,00.</span></div>
       </li>
       <li>
-        <strong>25% OFF</strong>
-        <div><b>Moda e acessórios</b><span>Em produtos selecionados. Compra mínima R$ 79,00. Desconto de até R$ 30,00.</span><em>Vence 6 de janeiro</em></div>
+        <strong>20% OFF</strong>
+        <div><b>Brinquedos, Hobbies e Bebês</b><span>Em produtos selecionados. Compra mínima R$ 70,00. Desconto de até R$ 35,00.</span><em>Está esgotando!</em></div>
+      </li>
+      <li>
+        <strong>20% OFF</strong>
+        <div><b>Alimentos e Bebidas</b><span>Em produtos selecionados. Compra mínima R$ 79,09. Desconto de até R$ 16,07.</span><em>Vence em quinta-feira</em></div>
       </li>
       <li>
         <strong>20% OFF</strong>
         <div><b>Mais de 10%</b><span>Em produtos de Natura_oficial. Compra mínima R$ 49,00. Desconto de até R$ 70,00.</span><em>Vence 4 de janeiro</em></div>
-      </li>
-      <li>
-        <strong>20% OFF</strong>
-        <div><b>Moda e acessórios</b><span>Em produtos selecionados. Compra mínima R$ 79,00. Desconto de até R$ 150,00.</span><em>Está esgotando!</em></div>
-      </li>
-      <li>
-        <strong>20% OFF</strong>
-        <div><b>Brinquedos, Hobbies e Bebês</b><span>Em produtos selecionados. Compra mínima R$ 119,00. Desconto de até R$ 40,00.</span><em>Está esgotando!</em></div>
-      </li>
-      <li>
-        <strong>20% OFF</strong>
-        <div><b>Esportes e Fitness</b><span>Em produtos selecionados. Compra mínima R$ 119,00. Desconto de até R$ 40,00.</span><em>Está esgotando!</em></div>
-      </li>
-      <li>
-        <strong>20% OFF</strong>
-        <div><b>Moda e acessórios</b><span>Em produtos selecionados. Compra mínima R$ 119,00. Desconto de até R$ 40,00.</span><em>Está esgotando!</em></div>
-      </li>
-      <li>
-        <strong>20% OFF</strong>
-        <div><b>Casa, Móveis e Decoração</b><span>Em produtos selecionados. Compra mínima R$ 119,00. Desconto de até R$ 40,00.</span><em>Está esgotando!</em></div>
-      </li>
-      <li>
-        <strong>20% OFF</strong>
-        <div><b>Eletrônicos, Áudio e Vídeo</b><span>Em produtos selecionados. Compra mínima R$ 119,00. Desconto de até R$ 40,00.</span><em>Está esgotando!</em></div>
-      </li>
-      <li>
-        <strong>20% OFF</strong>
-        <div><b>Resgatados</b><span>Em produtos selecionados. Compra mínima R$ 119,00. Desconto de até R$ 40,00.</span><em>Está esgotando!</em></div>
       </li>
       <li>
         <strong>20% OFF</strong>
@@ -214,18 +214,6 @@ a:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border
       <li>
         <strong>20% OFF</strong>
         <div><b>Moda e acessórios</b><span>Em produtos de Wayjoias. Compra mínima R$ 199,00. Desconto de até R$ 200,00.</span><em>Vence 31 de dezembro</em></div>
-      </li>
-      <li>
-        <strong>20% OFF</strong>
-        <div><b>Esportes e Fitness</b><span>Em produtos selecionados. Compra mínima R$ 89,00. Desconto de até R$ 20,00.</span><em>Vence 6 de janeiro</em></div>
-      </li>
-      <li>
-        <strong>20% OFF</strong>
-        <div><b>Moda e acessórios</b><span>Em produtos selecionados. Compra mínima R$ 89,00. Desconto de até R$ 20,00.</span><em>Vence 6 de janeiro</em></div>
-      </li>
-      <li>
-        <strong>20% OFF</strong>
-        <div><b>Eletrônicos, Áudio e Vídeo</b><span>Em produtos selecionados. Compra mínima R$ 69,09. Desconto de até R$ 15,00.</span><em>Vence 31 de dezembro</em></div>
       </li>
       <li>
         <strong>17% OFF</strong>
@@ -241,7 +229,35 @@ a:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border
       </li>
       <li>
         <strong>15% OFF</strong>
-        <div><b>Mais de 10%</b><span>Em produtos selecionados. Compra mínima R$ 10,00. Desconto de até R$ 300,00.</span><em>Está esgotando!</em></div>
+        <div><b>Acessórios para Veículos</b><span>Em produtos de Garuvaautoparts. Compra mínima R$ 400,00. Desconto de até R$ 1.000,00.</span><em>Vence 31 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>15% OFF</strong>
+        <div><b>Entretenimento</b><span>Em produtos de Livrarialiriosdesião. Compra mínima R$ 119,00. Desconto de até R$ 20,00.</span><em>Vence 27 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>15% OFF</strong>
+        <div><b>Entretenimento</b><span>Em produtos de Liriosdesiao. Compra mínima R$ 119,00. Desconto de até R$ 20,00.</span><em>Vence 27 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>12% OFF</strong>
+        <div><b>Alimentos e Bebidas</b><span>Em produtos selecionados. Compra mínima R$ 89,00. Desconto de até R$ 30,00.</span><em>Vence 31 de dezembro</em></div>
+      </li>
+      <li>
+        <strong>12% OFF</strong>
+        <div><b>Beleza e Cuidado Pessoal</b><span>Em produtos de Trecomaniabh. Compra mínima R$ 20,00. Desconto de até R$ 500,00.</span><em>Vence 5 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>10% OFF</strong>
+        <div><b>Mais Categorias</b><span>Em produtos de Powerpower20230714070631. Compra mínima R$ 50,00. Desconto de até R$ 100,00.</span><em>Vence 16 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>10% OFF</strong>
+        <div><b>Mais Categorias</b><span>Em produtos de Vital_nature_clickwhey. Compra mínima R$ 50,00. Desconto de até R$ 100,00.</span><em>Vence 16 de janeiro</em></div>
+      </li>
+      <li>
+        <strong>10% OFF</strong>
+        <div><b>Acessórios para Veículos</b><span>Em produtos de Rcpartspecasagricolas. Compra mínima R$ 900,00.</span><em>Vence 9 de janeiro</em></div>
       </li>
       </ul>
     </div>
@@ -249,1465 +265,288 @@ a:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border
   <div class="filtros" id="filtros" hidden>
     <input type="search" id="busca" name="busca" aria-label="Buscar nas ofertas" placeholder="Buscar: tênis, perfume, air fryer…" autocomplete="off" enterkeyhint="search">
     <div class="chips" role="group" aria-label="Filtrar ofertas">
-        <button type="button" data-filtro="todas" data-loja="" aria-pressed="true">Todas <span>80</span></button>
-        <button type="button" data-filtro="mercado-livre" data-loja="Mercado Livre" aria-pressed="false">Mercado Livre <span>64</span></button>
-        <button type="button" data-filtro="com-cupom" data-loja="" aria-pressed="false">Com cupom <span>9</span></button>
-        <button type="button" data-filtro="amazon" data-loja="Amazon" aria-pressed="false">Amazon <span>16</span></button>
+        <button type="button" data-filtro="todas" data-loja="" aria-pressed="true">Todas <span>76</span></button>
+        <button type="button" data-filtro="mercado-livre" data-loja="Mercado Livre" aria-pressed="false">Mercado Livre <span>63</span></button>
+        <button type="button" data-filtro="com-cupom" data-loja="" aria-pressed="false">Com cupom <span>1</span></button>
+        <button type="button" data-filtro="amazon" data-loja="Amazon" aria-pressed="false">Amazon <span>12</span></button>
+        <button type="button" data-filtro="magalu" data-loja="Magalu" aria-pressed="false">Magalu <span>1</span></button>
     </div>
   </div>
-  <p class="status"><span id="quantas" aria-live="polite">80 ofertas</span>. Página atualizada em <time datetime="2026-12-22T00:00:01.632Z">21/12 às 21:00</time>, horário de Brasília.</p>
+  <p class="status"><span id="quantas" aria-live="polite">76 ofertas</span>. Página atualizada em <time datetime="2026-12-26T11:15:01.151Z">26/12 às 08:15</time>, horário de Brasília.</p>
   <ul class="lista" id="lista">
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="philips oneblade aparador e barbeador eletrico com pente ajustavel 5 em 1 | raspa, apara e contorna | uso seco e molhado | 100% a prova d&#39;ag mercado livre ">
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="2 radios comunicador walk talk baofeng bf-777s 16 canais 243 mercado livre ">
       <article>
-        <div class="foto"><img src="img/ofr_030f444584.webp" alt="" width="360" height="360" fetchpriority="high" decoding="async"></div>
+        <div class="foto"><img src="img/ofr_3b56110166.webp" alt="" width="360" height="360" fetchpriority="high" decoding="async"></div>
         <div class="texto">
-          <p class="frase">PARA NÃO PARECER O SASQUATCH 🪒</p>
-          <h2>Philips OneBlade Aparador e Barbeador Elétrico com Pente Ajustável 5 em 1 | Raspa, Apara e Contorna | Uso Seco e Molhado | 100% À Prova d&#39;Ág</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 20:47</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">36% abaixo</span>
-              <span class="de">De <s>R$ 212,38</s></span>
-          </span>
-          <span class="por">R$ 134,90</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/philips-oneblade-aparador-e-barbeador-eletrico-com-pente-ajustavel-5-em-1-raspa-apara-e-contorna-uso-seco-e-molhado-100-prova-dagua-sem-fio-bivolt-qp142510/p/MLB64322156?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="fonte carregador automotivo jfa storm 120a cca bivolt 15v 6000w controle pwm mercado livre ative no anuncio">
-      <article>
-        <div class="foto"><img src="img/ofr_0fb8ebbdcb.webp" alt="" width="360" height="360" fetchpriority="high" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA O SEU SOM TOCAR ATÉ O DIA RENDER 🔊</p>
-          <h2>Fonte Carregador Automotivo JFA Storm 120A CCA Bivolt 15V 6000W Controle PWM</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 19:02</p>
-            <p class="cupom">Cupom <strong translate="no">ATIVE NO ANÚNCIO</strong></p>
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">23% abaixo</span>
-              <span class="de">De <s>R$ 619,00</s></span>
-          </span>
-          <span class="por">R$ 474,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/fonte-carregador-automotivo-jfa-storm-120a-cca-bivolt-15v-6000w-controle-pwm/p/MLB56603821?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="150w compressor de ar portatil 150psi digital led 20000mah recarregavel carregador de bateria com lanterna calibrador inflador eletrico de p mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_7bfe803b28.webp" alt="" width="360" height="360" fetchpriority="high" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHEGA DE EMPURRAR CARRO, MEU NOBRE 🚗💨</p>
-          <h2>150w Compressor De Ar Portátil 150psi Digital Led 20000mah Recarregável Carregador De Bateria Com Lanterna Calibrador Inflador Elétrico De P</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 18:52</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">68% abaixo</span>
-              <span class="de">De <s>R$ 299,00</s></span>
-          </span>
-          <span class="por">R$ 93,91</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/150w-compressor-de-ar-portatil-150psi-digital-led-20000mah-recarregavel-carregador-de-bateria-com-lanterna-calibrador-inflador-eletrico-de-pneus-5-modos-para-carromotobicicleta/p/MLB82923166?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="air fryer oven philco 16l digital com visor paf16c mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_d18d69c772.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA COZINHAR SEM GORDURA E SEM CHORO 🍗</p>
-          <h2>Air Fryer Oven Philco 16L Digital com Visor PAF16C</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 18:10</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">28% abaixo</span>
-              <span class="de">De <s>R$ 623,96</s></span>
-          </span>
-          <span class="por">R$ 449,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/air-fryer-oven-philco-16l-digital-com-visor-paf16c/p/MLB66787599?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="driver fenolico taramps sfd 4300 de 150w rms para som automotivo mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_0dc5825504.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA ACORDAR ATÉ QUEM JÁ FALECEU 🔊</p>
-          <h2>Driver Fenólico Taramps SFD 4300 de 150W RMS para Som Automotivo</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 18:00</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">22% abaixo</span>
-              <span class="de">De <s>R$ 699,99</s></span>
-          </span>
-          <span class="por">R$ 544,63</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/driver-fenolico-taramps-sfd-4300-de-150w-rms-para-som-automotivo/p/MLB60238762?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 2 walkie talkie bf-777s radio comunicador com fone de longo alcance portatil com lanterna integrada cor preto mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_05f4966ea2.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA FALAR COM O CRUSH SEM LIGAR 😍</p>
-          <h2>Kit 2 Walkie Talkie Bf-777s Radio Comunicador Com Fone De Longo Alcance Portátil Com Lanterna Integrada Cor Preto</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 17:49</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">49% abaixo</span>
-              <span class="de">De <s>R$ 189,00</s></span>
-          </span>
-          <span class="por">R$ 95,27</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/kit-2-walkie-talkie-bf-777s-radio-comunicador-com-fone-de-longo-alcance-portatil-com-lanterna-integrada-cor-preto/p/MLB23945369?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="samsung galaxy watch8 smartwatch 40mm bt, galaxy ai - grafite mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_b98743befe.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA ESQUECER QUE A HORA PASSA ⌚</p>
-          <h2>Samsung Galaxy Watch8 Smartwatch 40mm BT, Galaxy AI - Grafite</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 17:08</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">61% abaixo</span>
-              <span class="de">De <s>R$ 2.707,00</s></span>
-          </span>
-          <span class="por">R$ 1.035,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/samsung-galaxy-watch8-smartwatch-40mm-bt-galaxy-ai-grafite/p/MLB52053098?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="nivea luminous630 skin glow serum 30 ml com thiamidol, niacinamida e aloe vera mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_17f2c98e1f.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARECER FILTRO DE INSTAGRAM 📱✨</p>
-          <h2>Nivea Luminous630 Skin Glow Sérum 30 Ml Com Thiamidol, Niacinamida E Aloe Vera</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 15:45</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">40% abaixo</span>
-              <span class="de">De <s>R$ 79,90</s></span>
-          </span>
-          <span class="por">R$ 47,95</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/nivea-luminous630-skin-glow-serum-30-ml-com-thiamidol-niacinamida-e-aloe-vera/p/MLB56648761?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="carregador inteligente bateria automotiva 12v 6a bivolt recupera baterias 4ah a 100ah todos veiculos moto carro caminhao barco woosh mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_48f4d6ff83.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">SOCORRO, A BATERIA ARREGOU DE NOVO? 🔋</p>
-          <h2>Carregador Inteligente Bateria Automotiva 12v 6a Bivolt Recupera Baterias 4ah A 100ah Todos Veículos Moto Carro Caminhão Barco Woosh</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 15:42</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">46% abaixo</span>
-              <span class="de">De <s>R$ 78,99</s></span>
-          </span>
-          <span class="por">R$ 41,90</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/carregador-inteligente-bateria-automotiva-12v-6a-bivolt-recupera-baterias-4ah-a-100ah-todos-veiculos-moto-carro-caminhao-barco-woosh/p/MLB65770538?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="relogio esportivo betdow fb060 tela hd a prova ip68 1.39 mercado livre icmeli">
-      <article>
-        <div class="foto"><img src="img/ofr_b5b5560650.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA QUEM NUNCA SABE QUE HORAS SÃO ⌚</p>
-          <h2>Relógio Esportivo Betdow Fb060 Tela Hd A Prova Ip68 1.39</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 15:35</p>
-            <p class="cupom">Cupom <strong translate="no">ICMELI</strong></p>
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">26% abaixo</span>
-              <span class="de">De <s>R$ 209,90</s></span>
-          </span>
-          <span class="por">R$ 156,27</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/smartwatch-inteligente-2-pulseiras-gps-notificacoes-bluetooth-chamadas-masculino-e-feminino-monitor-saude-para-treinos-e-academia-s11-max-ultra-slim-display-46mm-relogio-digital-eletromind-preto/p/MLB82244174?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="mini aspirador de po portatil recarregavel soprador usb automotivo 3em1 sem fio premium vacuo limpeza carro multifuncional casa dr hank mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_d7e7941430.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">COMEU NO CARRO E CULPOU O PASSAGEIRO? 🧹</p>
-          <h2>Mini Aspirador De Pó Portátil Recarregável Soprador Usb Automotivo 3em1 Sem Fio Premium Vácuo Limpeza Carro Multifuncional Casa Dr Hank</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 15:31</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">46% abaixo</span>
-              <span class="de">De <s>R$ 59,99</s></span>
-          </span>
-          <span class="por">R$ 31,97</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/mini-aspirador-de-po-portatil-recarregavel-soprador-usb-automotivo-3em1-sem-fio-premium-vacuo-limpeza-carro-multifuncional-casa-dr-hank/p/MLB73198354?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="cuba de marmore sintetico para banheiro ou lavabo torino 39x27cm cuba branca para bancadas de apoio marca r2 shopp mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_746121c625.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA LAVAR A CARA E CHORAR DOS BOLETOS 🚰</p>
-          <h2>Cuba De Mármore Sintético Para Banheiro Ou Lavabo Torino 39x27cm Cuba Branca Para Bancadas De Apoio Marca R2 Shopp</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 15:24</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">19% abaixo</span>
-              <span class="de">De <s>R$ 149,90</s></span>
-          </span>
-          <span class="por">R$ 122,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/cuba-de-marmore-sintetico-para-banheiro-ou-lavabo-torino-39x27cm-cuba-branca-para-bancadas-de-apoio-marca-r2-shopp/p/MLB29752610?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="fone de ouvido para capacete moto bluetooth motoboy headset rgb sem fio comunicador woosh mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_a279066a13.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA CURTIR O FORRÓ NO CAPACETE 🛵</p>
-          <h2>Fone De Ouvido Para Capacete Moto Bluetooth Motoboy Headset Rgb Sem Fio Comunicador Woosh</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 15:21</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">73% abaixo</span>
-              <span class="de">De <s>R$ 155,00</s></span>
-          </span>
-          <span class="por">R$ 40,99</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/fone-de-ouvido-para-capacete-moto-bluetooth-motoboy-headset-rgb-sem-fio-comunicador-woosh/p/MLB65461162?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="galaxy smarttag2 (pacote unitario) - preto amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_5d66fe3c7a.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">ACHOU O CONTROLE? NUNCA MAIS! 🏷️</p>
-          <h2>Galaxy SmartTag2 (Pacote Unitário) - Preto</h2>
-          <p class="origem">Amazon, enviada 21/12 às 15:14</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">20% abaixo</span>
-              <span class="de">De <s>R$ 199,90</s></span>
-          </span>
-          <span class="por">R$ 159,60</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0156Q085O?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="amplificador taramps ts 800x4 800w 4 canais para som automotivo mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_248b273329.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">SEU VIZINHO JÁ ODEIA ESSE SOM 🔊</p>
-          <h2>Amplificador Taramps TS 800x4 800W 4 Canais para Som Automotivo</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 15:11</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">28% abaixo</span>
-              <span class="de">De <s>R$ 396,00</s></span>
-          </span>
-          <span class="por">R$ 281,64</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/amplificador-taramps-ts-800x4-800w-4-canais-para-som-automotivo/p/MLB21562564?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="piscina playground centro piscina inflavel infantil 522l dinosaur land pvc espessado presente dia das criancas festa infantil escorregador i mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_c78d5a828f.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHUPA DINOSSAURO, AQUI QUEM MANDA SOU EU 🦖</p>
-          <h2>Piscina Playground Centro Piscina Inflavel Infantil 522l Dinosaur Land Pvc Espessado Presente Dia Das Crianças Festa Infantil Escorregador I</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 15:04</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">17% abaixo</span>
-              <span class="de">De <s>R$ 479,90</s></span>
-          </span>
-          <span class="por">R$ 396,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/piscina-playground-centro-piscina-inflavel-infantil-522l-dinosaur-land-pvc-espessado-presente-dia-das-criancas-festa-infantil-escorregador-infantil/p/MLB79838053?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="macaco hidraulico tipo jacare ate 2 toneladas elevacao 125-300mm 510085 com caixa plastica sparta mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_10e596112b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARCEIRO OFICIAL DO SEU CARRO BAIXO 🚗</p>
-          <h2>Macaco Hidraulico Tipo Jacare Até 2 Toneladas Elevação 125-300mm 510085 Com Caixa Plástica Sparta</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 15:00</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">21% abaixo</span>
-              <span class="de">De <s>R$ 229,90</s></span>
-          </span>
-          <span class="por">R$ 179,90</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/macaco-hidraulico-tipo-jacare-ate-2-toneladas-elevacao-125-300mm-510085-com-caixa-plastica-sparta/p/MLB26987256?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="ventilador de mesa oscilante ventisol turbo, 10 pas, 40cm, 220v amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_f41714a609.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA NÃO DERRETER HOJE 🔥</p>
-          <h2>Ventilador de Mesa Oscilante Ventisol Turbo, 10 Pás, 40cm, 220V</h2>
-          <p class="origem">Amazon, enviada 21/12 às 14:53</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">65% abaixo</span>
-              <span class="de">De <s>R$ 379,90</s></span>
-          </span>
-          <span class="por">R$ 133,49</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0H59KZBFV?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="fone de ouvido para capacete moto bluetooth motoboy headset rgb comunicador motoqueiro sem fio kateluo mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_dcef70d0ea.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA IGNORAR O MUNDO COM QUALIDADE 🎧😅</p>
-          <h2>Fone De Ouvido Para Capacete Moto Bluetooth Motoboy Headset Rgb Comunicador Motoqueiro Sem Fio Kateluo</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 14:50</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">50% abaixo</span>
-              <span class="de">De <s>R$ 79,30</s></span>
-          </span>
-          <span class="por">R$ 38,99</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/fone-de-ouvido-para-capacete-moto-bluetooth-motoboy-headset-rgb-comunicador-motoqueiro-sem-fio-kateluo/p/MLB81819641?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="smartphone motorola moto g37 5g - 64gb 4gb ram + 8gb ram boost, camera 50mp com editor magico, bateria de 5200 mah e tela 6.7&quot; - rosa amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_0ed458ffd6.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">HORA DE APOSENTAR O CELULAR VELHO 📱</p>
-          <h2>Smartphone Motorola Moto G37 5G - 64GB 4GB RAM + 8GB RAM Boost, Camera 50MP com editor magico, Bateria de 5200 mAh e tela 6.7&quot; - Rosa</h2>
-          <p class="origem">Amazon, enviada 21/12 às 14:43</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">83% abaixo</span>
-              <span class="de">De <s>R$ 5.200,00</s></span>
-          </span>
-          <span class="por">R$ 879,12</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0HHNB2PBN?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="frente titan 2025 completa cg titan 160 adaptada 2014 a 2024 mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_e0bfe56889.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">SUA MOTO COM CARA DE 2025! 🏍️</p>
-          <h2>Frente Titan 2025 Completa Cg Titan 160 Adaptada 2014 A 2024</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 14:40</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">42% abaixo</span>
-              <span class="de">De <s>R$ 537,50</s></span>
-          </span>
-          <span class="por">R$ 309,70</span>
-          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-4136485883-frente-titan-2025-completa-cg-titan-160-adaptada-2014-a-2024-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="smartphone motorola moto g37 5g - 64gb 4gb ram + 8gb ram boost, camera 50mp com editor magico, bateria de 5200 mah e tela 6.7&quot; 120hz, nfc - mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_1a79dbb6f5.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">BATERIA DURA MAIS QUE A SOGRA 🔋</p>
-          <h2>Smartphone Motorola Moto G37 5G - 64GB 4GB RAM + 8GB RAM Boost, Camera 50MP com editor magico, Bateria de 5200 mAh e tela 6.7&quot; 120Hz, NFC -</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 14:33</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">59% abaixo</span>
-              <span class="de">De <s>R$ 2.199,00</s></span>
-          </span>
-          <span class="por">R$ 899,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/smartphone-motorola-moto-g37-5g-64gb-4gb-ram-8gb-ram-boost-camera-50mp-com-editor-magico-bateria-de-5200-mah-e-tela-67-120hz-nfc-rosa/p/MLB78889492?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="pneu pirelli 185 60 r15 88h xl p1 cinturato h mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_2b054b994b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHEGA DE RODA LUGAR COM ESSES PNEUS! 🛞</p>
-          <h2>Pneu Pirelli 185 60 R15 88h Xl P1 Cinturato H</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 14:29</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">23% abaixo</span>
-              <span class="de">De <s>R$ 649,00</s></span>
-          </span>
-          <span class="por">R$ 499,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/pneu-pirelli-185-60-r15-88h-xl-p1-cinturato-h/p/MLB73861456?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="growth supplements creatina monohidratada 100% pura po 250g mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_73051d33c8.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA FICAR FORTE IGUAL O HULK 🟢</p>
-          <h2>Growth Supplements Creatina Monohidratada 100% Pura Pó 250g</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 14:22</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">46% abaixo</span>
-              <span class="de">De <s>R$ 64,90</s></span>
-          </span>
-          <span class="por">R$ 34,90</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/growth-supplements-creatina-monohidratada-100-pura-po-250g/p/MLB19603205?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="capacete moto race tech hit monocolor preto mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_522cdc36fb.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA DEIXAR A MÁQUINA NO JEITO 🏍️🚗</p>
-          <h2>Capacete Moto Race Tech Hit Monocolor Preto</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 14:19</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">15% abaixo</span>
-              <span class="de">De <s>R$ 313,99</s></span>
-          </span>
-          <span class="por">R$ 265,63</span>
-          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-5633982090-capacete-moto-race-tech-hit-monocolor-preto-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="colchao inflavel casal queen bomba eletrica outlander bege 210x160x46cm mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_6e118b32f9.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA DORMIR COM A EX SEM ENCOSTAR 🛏️</p>
-          <h2>Colchão Inflável Casal Queen Bomba Elétrica Outlander Bege 210x160x46cm</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 14:12</p>
+          <p class="frase">FALE COM SEU COMPANHEIRO DE SOFÁ 📻</p>
+          <h2>2 Radios Comunicador Walk Talk Baofeng Bf-777s 16 Canais 243</h2>
+          <p class="origem">Mercado Livre, enviada 26/12 às 08:09</p>
             
         </div>
         <div class="valor">
           <span class="antes">
               <span class="queda">37% abaixo</span>
-              <span class="de">De <s>R$ 549,00</s></span>
+              <span class="de">De <s>R$ 170,59</s></span>
           </span>
-          <span class="por">R$ 344,11</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/colchao-inflavel-casal-queen-bomba-eletrica-outlander-bege-210x160x46cm/p/MLB76456816?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+          <span class="por">R$ 106,69</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/2-radios-comunicador-walk-talk-baofeng-bf-777s-16-canais-243/p/MLB23850136?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
         </div>
       </article>
     </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="modulo amplificador taramps tl 1500 digital, 3 canais e 390w rms mercado livre ">
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="roku streaming stick para tv hd/fhd controle por voz mercado livre ">
       <article>
-        <div class="foto"><img src="img/ofr_e3ef8426f1.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="foto"><img src="img/ofr_022012547c.webp" alt="" width="360" height="360" fetchpriority="high" decoding="async"></div>
         <div class="texto">
-          <p class="frase">PARA ACORDAR A VIZINHANÇA 🔊</p>
-          <h2>Módulo Amplificador Taramps TL 1500 Digital, 3 Canais e 390W RMS</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 14:09</p>
+          <p class="frase">TRANSFORME SUA TV VELHA EM SMART 📺</p>
+          <h2>Roku Streaming Stick Para Tv Hd/fhd Controle Por Voz</h2>
+          <p class="origem">Mercado Livre, enviada 26/12 às 08:01</p>
             
         </div>
         <div class="valor">
           <span class="antes">
-              <span class="queda">15% abaixo</span>
-              <span class="de">De <s>R$ 202,00</s></span>
+              <span class="queda">50% abaixo</span>
+              <span class="de">De <s>R$ 499,90</s></span>
           </span>
-          <span class="por">R$ 169,82</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/modulo-amplificador-taramps-tl-1500-digital-3-canais-e-390w-rms/p/MLB24000795?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+          <span class="por">R$ 246,90</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/roku-streaming-stick-para-tv-hdfhd-controle-por-voz/p/MLB54014512?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
         </div>
       </article>
     </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="calca balao jeans masculina marmorizada streetwear larga bag mercado livre ">
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="pneu traseiro 140/70-17 technic sport r cb300 cb250 mt03 mercado livre ">
       <article>
-        <div class="foto"><img src="img/ofr_45b33ccede.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="foto"><img src="img/ofr_1acc150636.webp" alt="" width="360" height="360" fetchpriority="high" decoding="async"></div>
         <div class="texto">
-          <p class="frase">GUARDA-ROUPA RENOVADO 👗</p>
-          <h2>Calça Balão Jeans Masculina Marmorizada Streetwear Larga Bag</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 14:02</p>
+          <p class="frase">DERRETE O ASFALTO MAS NÃO A CONTA 🏍️</p>
+          <h2>Pneu Traseiro 140/70-17 Technic Sport R Cb300 Cb250 Mt03</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 22:28</p>
             
         </div>
         <div class="valor">
           <span class="antes">
-              <span class="queda">18% abaixo</span>
-              <span class="de">De <s>R$ 69,90</s></span>
+              <span class="queda">27% abaixo</span>
+              <span class="de">De <s>R$ 422,50</s></span>
           </span>
-          <span class="por">R$ 57,00</span>
-          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-5721390972-calca-balo-jeans-masculina-marmorizada-streetwear-larga-bag-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+          <span class="por">R$ 306,84</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/pneu-traseiro-14070-17-technic-sport-r-cb300-cb250-mt03/p/MLB32811627?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
         </div>
       </article>
     </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="auxiliar de partida de bateria veicular portatil com compressor de ar para carro e moto mercado livre ">
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="auxiliar de partida inteligente 12v compressor de ar portatil bosata-cap11a calibrador bateria pneu inflador digital power bank lanterna led mercado livre ">
       <article>
-        <div class="foto"><img src="img/ofr_2a56a6cedb.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="foto"><img src="img/ofr_e2413083aa.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
         <div class="texto">
-          <p class="frase">SOCORRO, O CARRO ARRIOU 🚗💨</p>
-          <h2>Auxiliar de Partida de Bateria Veicular Portátil Com Compressor de Ar Para Carro e Moto</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 13:58</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">64% abaixo</span>
-              <span class="de">De <s>R$ 399,98</s></span>
-          </span>
-          <span class="por">R$ 143,99</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/auxiliar-de-partida-de-bateria-veicular-portatil-com-compressor-de-ar-para-carro-e-moto/p/MLB58385242?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="coffee woman unique 100ml perfume feminino o boticario fragrancia intensa elegante moderna floral oriental sofisticada mercado livre hsmeli">
-      <article>
-        <div class="foto"><img src="img/ofr_8e8383fe1e.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA DEIXAR RASTRO POR ONDE PASSA ✨</p>
-          <h2>Coffee Woman Unique 100ml Perfume Feminino O Boticário Fragrância Intensa Elegante Moderna Floral Oriental Sofisticada</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 13:51</p>
-            <p class="cupom">Cupom <strong translate="no">HSMELI</strong></p>
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">21% abaixo</span>
-              <span class="de">De <s>R$ 169,90</s></span>
-          </span>
-          <span class="por">R$ 134,49</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/coffee-woman-unique-100ml-perfume-feminino-o-boticario-fragrancia-intensa-elegante-moderna-floral-oriental-sofisticada/p/MLB61320795?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 2 pneus 205/55r17 91v pirelli scorpion indice de velocidade v mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_6a623cdd3b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA CANTAR PNEU NO ASFALTO 🚗</p>
-          <h2>Kit 2 Pneus 205/55r17 91v Pirelli Scorpion Índice de velocidade V</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 13:48</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">52% abaixo</span>
-              <span class="de">De <s>R$ 2.599,00</s></span>
-          </span>
-          <span class="por">R$ 1.245,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/kit-2-pneus-20555r17-91v-pirelli-scorpion-indice-de-velocidade-v/p/MLB28789415?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="mixer de mao elgin power inox 3 em 1 1000w 110v amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_1c2c63ace4.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA SUMIR COM OS GRUMOS DO SEU BEM-CASADO 🌪️</p>
-          <h2>Mixer De Mão Elgin Power Inox 3 Em 1 1000w 110v</h2>
-          <p class="origem">Amazon, enviada 21/12 às 13:41</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">17% abaixo</span>
-              <span class="de">De <s>R$ 169,90</s></span>
-          </span>
-          <span class="por">R$ 141,55</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0GXL3NV84?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="pneu 235/45r19 continental ultracontact 99v aro 19 v mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_4f327fc098.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHASSI VAI RASPAR MAS O CARRO VOA 🚗</p>
-          <h2>Pneu 235/45r19 Continental Ultracontact 99v Aro 19 V</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 13:38</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">26% abaixo</span>
-              <span class="de">De <s>R$ 1.449,00</s></span>
-          </span>
-          <span class="por">R$ 1.070,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/pneu-23545r19-continental-ultracontact-99v-aro-19-v/p/MLB63094800?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="tenis fila sprint feminino esportivo caminhada confortavel marinho/rosa liso 38 br mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_401ab79508.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA CORRER DEBOCHE DOS INVEJOSOS 🏃‍♀️</p>
-          <h2>Tênis Fila Sprint Feminino Esportivo Caminhada Confortável Marinho/rosa Liso 38 Br</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 13:31</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">57% abaixo</span>
-              <span class="de">De <s>R$ 370,00</s></span>
-          </span>
-          <span class="por">R$ 159,79</span>
-          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-4048461091-tenis-de-corrida-maxxi-lite-fila-feminino-alto-amortecimento-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="pneu general tire grabber gt plus 225/65r17 kit 2 unidades mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_8dff7fe83c.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA ATOLAR SÓ SE FOR NO AMOR 🛞</p>
-          <h2>Pneu General Tire Grabber GT Plus 225/65R17 Kit 2 Unidades</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 13:27</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">40% abaixo</span>
-              <span class="de">De <s>R$ 1.929,00</s></span>
-          </span>
-          <span class="por">R$ 1.157,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/pneu-general-tire-grabber-gt-plus-22565r17-kit-2-unidades/p/MLB28638235?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="refil de repelente eletrico sbp, 32,9ml, pack com 3 unidades amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_be10bb0f28.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARE DE SER O JANTAR DOS MOSQUITOS 🦟</p>
-          <h2>Refil De Repelente Elétrico Sbp, 32,9ml, Pack Com 3 Unidades</h2>
-          <p class="origem">Amazon, enviada 21/12 às 13:20</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">24% abaixo</span>
-              <span class="de">De <s>R$ 39,90</s></span>
-          </span>
-          <span class="por">R$ 30,39</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B07RHKQJBP?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="par alto falantes taramps hd250s 6 pol 250w rms 4 ohms mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_01b405607b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA ACORDAR A VIZINHANÇA 🔊</p>
-          <h2>Par Alto Falantes Taramps HD250S 6 Pol 250W RMS 4 Ohms</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 13:17</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">34% abaixo</span>
-              <span class="de">De <s>R$ 500,00</s></span>
-          </span>
-          <span class="por">R$ 325,99</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/par-alto-falantes-taramps-hd250s-6-pol-250w-rms-4-ohms/p/MLB27495399?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="encosto de bau universal e impermeavel para moto mercado livre r$ 15 off ativando no anuncio">
-      <article>
-        <div class="foto"><img src="img/ofr_efe58dde06.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">METADE DO PREÇO, É ISSO MESMO 😱</p>
-          <h2>Encosto De Baú Universal E Impermeável Para Moto</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 13:11</p>
-            <p class="cupom">Cupom <strong translate="no">R$ 15 OFF ATIVANDO NO ANÚNCIO</strong></p>
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">68% abaixo</span>
-              <span class="de">De <s>R$ 99,90</s></span>
-          </span>
-          <span class="por">R$ 31,90</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/encosto-de-bau-universal-e-impermeavel-para-moto/p/MLB2129078976?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="pneu traseiro moto pirelli diablo 180/55r17 73w mercado livre ative no anuncio">
-      <article>
-        <div class="foto"><img src="img/ofr_8ee777fbb7.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">DERRAPAR SÓ SE FOR DE EMOÇÃO 🏍️</p>
-          <h2>Pneu Traseiro Moto Pirelli Diablo 180/55r17 73w</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 13:10</p>
-            <p class="cupom">Cupom <strong translate="no">ATIVE NO ANÚNCIO</strong></p>
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">46% abaixo</span>
-              <span class="de">De <s>R$ 1.568,00</s></span>
-          </span>
-          <span class="por">R$ 839,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/pneu-traseiro-moto-pirelli-diablo-18055r17-73w/p/MLB15754082?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 4 pneus 195/55r15 continental powercontact 2 85h aro 15 mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_17efed77db.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA ANDAR DE CARRO E NAO A PÉ 🚗</p>
-          <h2>Kit 4 Pneus 195/55R15 Continental PowerContact 2 85H Aro 15</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 13:00</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">19% abaixo</span>
-              <span class="de">De <s>R$ 2.234,00</s></span>
-          </span>
-          <span class="por">R$ 1.797,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/kit-4-pneus-19555r15-continental-powercontact-2-85h-aro-15/p/MLB27720986?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="samsung galaxy a37 5g 8gb ram 256gb lavanda mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_bfb661dd25.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">SÓ COMPRE SE VOCÊ GOSTA DE COR LAVANDA 🪻</p>
-          <h2>Samsung Galaxy A37 5g 8gb RAM 256Gb Lavanda</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 12:39</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">49% abaixo</span>
-              <span class="de">De <s>R$ 3.899,00</s></span>
-          </span>
-          <span class="por">R$ 1.989,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/samsung-galaxy-a37-5g-8gb-ram-256gb-lavanda/p/MLB70108915?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="par de intercomunicador capacete moto bluetooth v6 plus 2 unidades microfone mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_53a5bf5981.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA CONVERSAR NA MOTO SEM GRITAR 🏍️</p>
-          <h2>Par De Intercomunicador Capacete Moto Bluetooth V6 Plus 2 Unidades Microfone</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 12:35</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">47% abaixo</span>
-              <span class="de">De <s>R$ 539,00</s></span>
-          </span>
-          <span class="por">R$ 285,67</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/par-de-intercomunicador-capacete-moto-bluetooth-v6-plus-2-unidades-microfone/p/MLB87987529?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="esmerilhadeira angular corte e desbaste 115mm 850w makita mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_a18045878b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA CORTAR ATÉ SUA PACIÊNCIA 🔪</p>
-          <h2>Esmerilhadeira Angular Corte E Desbaste 115mm 850w Makita</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 12:29</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">39% abaixo</span>
-              <span class="de">De <s>R$ 479,90</s></span>
-          </span>
-          <span class="por">R$ 292,00</span>
-          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-4746424594-esmerilhadeira-angular-corte-e-desbaste-115mm-850w-makita-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="kit 2 pneus 195/65r15 continental powercontact 2 91h aro 15 mercado livre ative no anuncio">
-      <article>
-        <div class="foto"><img src="img/ofr_0038c255a0.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA O CARRO NÃO DANÇAR VALSA 🚗</p>
-          <h2>Kit 2 Pneus 195/65R15 Continental PowerContact 2 91H Aro 15</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 12:24</p>
-            <p class="cupom">Cupom <strong translate="no">ATIVE NO ANÚNCIO</strong></p>
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">32% abaixo</span>
-              <span class="de">De <s>R$ 1.213,00</s></span>
-          </span>
-          <span class="por">R$ 818,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/kit-2-pneus-19565r15-continental-powercontact-2-91h-aro-15/p/MLB27933461?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="ventilador de mesa serie 1000 philips walita mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_d5b76db08d.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHEGA DE DERRETER 🥵</p>
-          <h2>Ventilador de Mesa Série 1000 Philips Walita</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 12:18</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">34% abaixo</span>
-              <span class="de">De <s>R$ 399,90</s></span>
-          </span>
-          <span class="por">R$ 265,05</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/ventilador-de-mesa-serie-1000-philips-walita/p/MLB77977807?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="modulo de potencia som automotivo taramps hd 3000 w digital cor 4 ohms mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_3fb7a325bf.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA DEIXAR A MÁQUINA NO JEITO 🏍️🚗</p>
-          <h2>Módulo De Potencia Som Automotivo Taramps Hd 3000 W Digital Cor 4 Ohms</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 12:14</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">30% abaixo</span>
-              <span class="de">De <s>R$ 788,48</s></span>
-          </span>
-          <span class="por">R$ 547,31</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/modulo-de-potencia-som-automotivo-taramps-hd-3000-w-digital-cor-4-ohms/p/MLB69836986?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="lixeira inteligente 18l sensor infravermelho recarregavel usb-c anti odor cozinha banheiro mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_eb442b7b9d.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHEGA DE TOCAR NA TAMPA NOJENTA 🗑️</p>
-          <h2>Lixeira Inteligente 18L Sensor Infravermelho Recarregável USB-C Anti Odor Cozinha Banheiro</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 12:07</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">16% abaixo</span>
-              <span class="de">De <s>R$ 78,99</s></span>
-          </span>
-          <span class="por">R$ 65,68</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/lixeira-inteligente-18l-sensor-infravermelho-recarregavel-usb-c-anti-odor-cozinha-banheiro/p/MLB62387232?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="central multimidia h-tech ht-9864ca 9pol 4gb 64gb octacore carplay e android qled mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_c488fe6237.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA NÃO BRIGAR COM O WAZES NA RUA 🚗</p>
-          <h2>Central Multimidia H-Tech HT-9864CA 9pol 4gb 64gb Octacore Carplay E Android QLED</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 12:03</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">18% abaixo</span>
-              <span class="de">De <s>R$ 1.458,00</s></span>
-          </span>
-          <span class="por">R$ 1.187,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/central-multimidia-h-tech-ht-9864ca-9pol-4gb-64gb-octacore-carplay-e-android-qled/p/MLB34234384?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="cadeira auto protege reclinavel mesclado cinza - burigotto mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_d8ea4505fc.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA SEU FILHO DORIR NO TRÂNSITO 🚗</p>
-          <h2>Cadeira Auto Protege Reclinável Mesclado Cinza - Burigotto</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 11:53</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">46% abaixo</span>
-              <span class="de">De <s>R$ 549,00</s></span>
-          </span>
-          <span class="por">R$ 293,27</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/cadeira-auto-protege-reclinavel-mesclado-cinza-burigotto/p/MLB16040836?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="calca legging fitness zero transparencia cintura alta koenig mercado livre voltaaqui">
-      <article>
-        <div class="foto"><img src="img/ofr_57b7d1d369.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">AGACHA QUE É TUDO SEU! 🍑</p>
-          <h2>Calça Legging Fitness Zero Transparência Cintura Alta Koenig</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 11:39</p>
-            <p class="cupom">Cupom <strong translate="no">VOLTAAQUI</strong></p>
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">25% abaixo</span>
-              <span class="de">De <s>R$ 29,90</s></span>
-          </span>
-          <span class="por">R$ 22,42</span>
-          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-4240314159-calca-legging-fitness-zero-transparncia-cintura-alta-koenig-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="omega 3 omegafor plus 240 capsulas oleo de peixe - vitafor mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_7278843337.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">OLHO DE TARTARUGA NUNCA MAIS 🐟</p>
-          <h2>Ômega 3 Omegafor Plus 240 Cápsulas Óleo de peixe - Vitafor</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 11:34</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">47% abaixo</span>
-              <span class="de">De <s>R$ 416,00</s></span>
-          </span>
-          <span class="por">R$ 218,35</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/mega-3-omegafor-plus-240-capsulas-oleo-de-peixe-vitafor/p/MLB21961481?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="tp-link deco x50(2-pack) roteador mesh wifi6 ax3000 cobre ate 420m² mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_808bb6221b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">ACABA COM A IRA DO WI-FI CAÍDO 📶</p>
-          <h2>TP-Link Deco X50(2-pack) Roteador Mesh Wifi6 AX3000 Cobre até 420m²</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 11:13</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">36% abaixo</span>
-              <span class="de">De <s>R$ 949,90</s></span>
-          </span>
-          <span class="por">R$ 605,20</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/tp-link-deco-x502-pack-roteador-mesh-wifi6-ax3000-cobre-ate-420m/p/MLB38062594?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="cartao 64gb bodon seguranca mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_2be57d04d0.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">O SEU SEGREDO ESTÁ SALVO AQUI 🤫</p>
-          <h2>Cartão 64GB Bodon Segurança</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 11:04</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">44% abaixo</span>
-              <span class="de">De <s>R$ 119,90</s></span>
-          </span>
-          <span class="por">R$ 66,83</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/cartao-64gb-bodon-seguranca/p/MLB58952310?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="kit 2x creatina 300g max titanium amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_3a3f0b53c3.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">P/ AFASTAR O SOFÁ SOZINHO 🦖</p>
-          <h2>Kit 2x Creatina 300g Max Titanium</h2>
-          <p class="origem">Amazon, enviada 21/12 às 11:02</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">24% abaixo</span>
-              <span class="de">De <s>R$ 89,90</s></span>
-          </span>
-          <span class="por">R$ 68,40</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B08T6KMBXK?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="ar condicionado split philco 24000 btus pac24fi frio 220v amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_be88e1a9ba.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHEGA DE DERRETER NA SALA! 🥶</p>
-          <h2>Ar Condicionado Split Philco 24000 Btus Pac24fi Frio 220v</h2>
-          <p class="origem">Amazon, enviada 21/12 às 10:37</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">41% abaixo</span>
-              <span class="de">De <s>R$ 4.709,90</s></span>
-          </span>
-          <span class="por">R$ 2.766,38</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0DVZQ8Z8S?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="licor seco de whisky caramelo &amp; baunilha ballantine&#39;s sweet blend garrafa 700ml amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_8340b94389.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA TOMAR ANTES DE ENTRAR NO ZAP 🥃</p>
-          <h2>Licor Seco De Whisky Caramelo &amp; Baunilha Ballantine&#39;s Sweet Blend Garrafa 700ml</h2>
-          <p class="origem">Amazon, enviada 21/12 às 10:21</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">22% abaixo</span>
-              <span class="de">De <s>R$ 69,90</s></span>
-          </span>
-          <span class="por">R$ 54,35</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0DZDVTJVZ?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="piscina inflavel redonda 2500 litros pvc 2.44 x 2.44m kit reparo valvula drenagem wiki maxi toys mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_674ac52933.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHURRASCO SEM PRAIA? RESOLVIDO 🏊‍♂️</p>
-          <h2>Piscina Inflável Redonda 2500 Litros PVC 2.44 x 2.44m Kit Reparo Válvula Drenagem Wiki Maxi Toys</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 10:11</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">19% abaixo</span>
-              <span class="de">De <s>R$ 249,90</s></span>
-          </span>
-          <span class="por">R$ 199,99</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/piscina-inflavel-redonda-2500-litros-pvc-244-x-244m-kit-reparo-valvula-drenagem-wiki-maxi-toys/p/MLB82683586?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="jack daniel&#39;s tennessee blackberry 1l amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_45059ee388.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA ABRIR NUMA OCASIÃO ESPECIAL 🥂 (+18)</p>
-          <h2>Jack Daniel&#39;s Tennessee Blackberry 1l</h2>
-          <p class="origem">Amazon, enviada 21/12 às 10:00</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">21% abaixo</span>
-              <span class="de">De <s>R$ 139,90</s></span>
-          </span>
-          <span class="por">R$ 109,99</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0GWRPB2J9?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="camera smart seguranca baba eletronica ip wifi giratoria panoramica visao noturna microfone antena full hd pet vigilancia ambientes internos amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_96c7d01443.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">FÃ DE NOVELA DA SUA CASA? 👁️</p>
-          <h2>Câmera Smart Segurança Baba Eletrônica Ip Wifi Giratória Panorâmica Visão Noturna Microfone Antena Full Hd Pet Vigilância Ambientes Internos</h2>
-          <p class="origem">Amazon, enviada 21/12 às 09:49</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">23% abaixo</span>
-              <span class="de">De <s>R$ 99,90</s></span>
-          </span>
-          <span class="por">R$ 77,27</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0G2MYCJX2?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="fogao 4 bocas itatiaia vidro temperado electra glass branco mercado livre meli3e">
-      <article>
-        <div class="foto"><img src="img/ofr_709b1bcacf.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA QUEM QUEIMA ATÉ ÁGUA 🍳😂</p>
-          <h2>Fogão 4 Bocas Itatiaia Vidro Temperado Electra Glass Branco</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 09:39</p>
-            <p class="cupom">Cupom <strong translate="no">MELI3E</strong></p>
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">21% abaixo</span>
-              <span class="de">De <s>R$ 939,90</s></span>
-          </span>
-          <span class="por">R$ 740,90</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/fogao-4-bocas-itatiaia-vidro-temperado-electra-glass-branco/p/MLB53226324?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="colchao inflavel northmarch solteiro, confortavel e alto, com bomba eletrica integrada e kit completo mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_3c1ec30de6.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHEGA DE DORMIR NO CHÃO 🛏️</p>
-          <h2>Colchão Inflável Northmarch Solteiro, Confortável e Alto, com Bomba Elétrica Integrada e Kit Completo</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 09:35</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">65% abaixo</span>
-              <span class="de">De <s>R$ 799,00</s></span>
-          </span>
-          <span class="por">R$ 271,93</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/colchao-inflavel-northmarch-solteiro-confortavel-e-alto-com-bomba-eletrica-integrada-e-kit-completo/p/MLB80789642?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="scotch 3m fita dupla-face fixa forte extrema 24 mm x 2 m 1 unidade amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_ec25509a69.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">COLE TUDO MENOS O NAMORADO 🛑</p>
-          <h2>Scotch 3m Fita Dupla-face Fixa Forte Extrema 24 Mm X 2 M 1 Unidade</h2>
-          <p class="origem">Amazon, enviada 21/12 às 09:28</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">33% abaixo</span>
-              <span class="de">De <s>R$ 29,90</s></span>
-          </span>
-          <span class="por">R$ 20,00</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0779BRVVS?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="headset gamer redragon zeus lite preto drivers 53mm com microfone removivel mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_5bac1d24cc.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA O PATRÃO NÃO OUVIR SEU CHORO 🎧</p>
-          <h2>Headset Gamer Redragon Zeus Lite Preto Drivers 53mm com Microfone Removível</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 09:07</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">34% abaixo</span>
-              <span class="de">De <s>R$ 209,00</s></span>
-          </span>
-          <span class="por">R$ 136,02</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/headset-gamer-redragon-zeus-lite-preto-drivers-53mm-com-microfone-removivel/p/MLB48468943?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="notebook acer aspire go 15 com processador intel core i5 13ª geracao 8gb de memoria ram ddr5 armazenamento 256gb ssd tela 15.6&quot; full hd wind mercado livre ative no anuncio">
-      <article>
-        <div class="foto"><img src="img/ofr_35dd4fa9d6.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA FUGIR DO TRABALHO COM ESTILO 💻</p>
-          <h2>Notebook Acer Aspire Go 15 com Processador Intel Core i5 13ª Geração 8GB de Memória RAM DDR5 Armazenamento 256GB SSD Tela 15.6&quot; Full HD Wind</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 09:04</p>
-            <p class="cupom">Cupom <strong translate="no">ATIVE NO ANÚNCIO</strong></p>
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">44% abaixo</span>
-              <span class="de">De <s>R$ 5.717,00</s></span>
-          </span>
-          <span class="por">R$ 3.194,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/notebook-acer-aspire-go-15-com-processador-intel-core-i5-13-geracao-8gb-de-memoria-ram-ddr5-armazenamento-256gb-ssd-tela-156-full-hd-windows-11-ag15-71p-5939/p/MLB52934530?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="nautica perfume voyage eau de toilette masculino 100ml amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_aa3e23f3bd.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">VIRA O HOMEM DO NAVIO 🚢</p>
-          <h2>Nautica Perfume Voyage Eau De Toilette Masculino 100ml</h2>
-          <p class="origem">Amazon, enviada 21/12 às 08:57</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">24% abaixo</span>
-              <span class="de">De <s>R$ 109,90</s></span>
-          </span>
-          <span class="por">R$ 84,00</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B01I54ITP0?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="frigobar philco 76l pfg95b branco 220v amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_a9053bd2b8.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CERVEJA GELADA ATÉ NO ESCRITÓRIO 🍻</p>
-          <h2>Frigobar Philco 76l Pfg95b Branco 220v</h2>
-          <p class="origem">Amazon, enviada 21/12 às 08:36</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">17% abaixo</span>
-              <span class="de">De <s>R$ 929,90</s></span>
-          </span>
-          <span class="por">R$ 769,39</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B09H3F2HRB?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="parafusadeira furadeira de impacto 12v sem fio epsilon eps-8579 com bateria carregador mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_e9f46098e7.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHEGA DE FURAR A PAREDE COM O DEDO 🛑</p>
-          <h2>Parafusadeira Furadeira De Impacto 12V Sem Fio Epsilon EPS-8579 com Bateria Carregador</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 08:33</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">61% abaixo</span>
-              <span class="de">De <s>R$ 149,90</s></span>
-          </span>
-          <span class="por">R$ 58,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/parafusadeira-furadeira-de-impacto-12v-sem-fio-epsilon-eps-8579-com-bateria-carregador/p/MLB79105879?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="david beckham perfume instinct eau de parfum masculino 50ml amazon ">
-      <article>
-        <div class="foto"><img src="img/ofr_83b348b826.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHEIRO DE GOL DO BECKHAM ⚽</p>
-          <h2>David Beckham Perfume Instinct Eau De Parfum Masculino 50ml</h2>
-          <p class="origem">Amazon, enviada 21/12 às 08:25</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">25% abaixo</span>
-              <span class="de">De <s>R$ 79,90</s></span>
-          </span>
-          <span class="por">R$ 59,88</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0C9YT2MR4?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="panetone bauducco chocottone maxi avela 450g mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_579ff3d6c7.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">DIETA ADIADA COM SUCESSO! 🍫</p>
-          <h2>Panetone Bauducco Chocottone Maxi Avelã 450g</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 08:05</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">21% abaixo</span>
-              <span class="de">De <s>R$ 39,99</s></span>
-          </span>
-          <span class="por">R$ 31,49</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/panetone-bauducco-chocottone-maxi-avela-450g/p/MLB63259613?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="caixa de som boombox plus aiwa bbs-01-bg 200w bluetooth 30h ip66 usb cinza mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_3fb241ad47.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA O VIZINHO OUVIR TUDO 🔊</p>
-          <h2>Caixa de Som Boombox Plus AIWA BBS-01-BG 200W Bluetooth 30H IP66 USB Cinza</h2>
-          <p class="origem">Mercado Livre, enviada 21/12 às 08:03</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">60% abaixo</span>
-              <span class="de">De <s>R$ 2.999,00</s></span>
-          </span>
-          <span class="por">R$ 1.186,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/caixa-de-som-boombox-plus-aiwa-bbs-01-bg-200w-bluetooth-30h-ip66-usb-cinza/p/MLB38650498?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="cooktop de inducao 2 boca preto com trava de seguranca painel touch screen mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_62374169a0.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA COZINHAR SEM BOTIJÃO! 🔥</p>
-          <h2>Cooktop De Indução 2 Boca Preto Com Trava De Segurança Painel Touch Screen</h2>
-          <p class="origem">Mercado Livre, enviada 20/12 às 22:53</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">17% abaixo</span>
-              <span class="de">De <s>R$ 409,90</s></span>
-          </span>
-          <span class="por">R$ 339,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/cooktop-de-inducao-2-boca-preto-com-trava-de-seguranca-painel-touch-screen/p/MLB41647823?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 50 faixas refletivas para sinalizacao fita adesiva alta fixacao para-choque caminhao carros carretinha reboque motos mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_9a495e5c1c.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA NÃO VIRAR ENFEITE DE TRASEIRA 🛑</p>
-          <h2>Kit 50 Faixas Refletivas Para Sinalização Fita Adesiva Alta Fixação Para-choque Caminhão Carros Carretinha Reboque Motos</h2>
-          <p class="origem">Mercado Livre, enviada 20/12 às 22:42</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">21% abaixo</span>
-              <span class="de">De <s>R$ 29,90</s></span>
-          </span>
-          <span class="por">R$ 23,59</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/kit-50-faixas-refletivas-para-sinalizacao-fita-adesiva-alta-fixacao-para-choque-caminhao-carros-carretinha-reboque-motos/p/MLB79123547?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="furadeira parafusadeira sem fio bateria tb-12e 12v 3/8 10mm maleta e acessorios the black tools + jogo soquetes 40 pecas mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_4ed2d54fca.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">CHEGA DE PEDIR AJUDA PRO VIZINHO 🛠️</p>
-          <h2>Furadeira Parafusadeira Sem Fio Bateria Tb-12E 12v 3/8 10mm Maleta E Acessórios The Black Tools + Jogo Soquetes 40 Peças</h2>
-          <p class="origem">Mercado Livre, enviada 20/12 às 22:32</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">45% abaixo</span>
-              <span class="de">De <s>R$ 274,21</s></span>
-          </span>
-          <span class="por">R$ 149,90</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/furadeira-parafusadeira-sem-fio-bateria-tb-12e-12v-38-10mm-maleta-e-acessorios-the-black-tools-jogo-soquetes-40-pecas/p/MLB42134305?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="parafusadeira furadeira c/ 2 baterias maleta kit completo led eixo flexivel varios niveis torque simake mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_26f0f51b07.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA FURAR TUDO MENOS O DEDO 🛠️</p>
-          <h2>Parafusadeira Furadeira C/ 2 Baterias Maleta Kit Completo Led Eixo Flexível Vários Níveis Torque Simake</h2>
-          <p class="origem">Mercado Livre, enviada 20/12 às 22:21</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">59% abaixo</span>
-              <span class="de">De <s>R$ 299,00</s></span>
-          </span>
-          <span class="por">R$ 119,90</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/parafusadeira-furadeira-c-2-baterias-maleta-kit-completo-led-eixo-flexivel-varios-niveis-torque-simake/p/MLB50181290?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="camiseta polo aramis masculina basic piquet preta mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_de20cd142b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PARA PARECER RICO NO CHURRASCO 👕</p>
-          <h2>Camiseta Polo Aramis Masculina Basic Piquet Preta</h2>
-          <p class="origem">Mercado Livre, enviada 20/12 às 22:10</p>
-            
-        </div>
-        <div class="valor">
-          <span class="antes">
-              <span class="queda">51% abaixo</span>
-              <span class="de">De <s>R$ 279,99</s></span>
-          </span>
-          <span class="por">R$ 135,00</span>
-          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-4013706753-camiseta-polo-aramis-masculina-basic-piquet-preta-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-        </div>
-      </article>
-    </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="smartphone samsung galaxy a36 5g 128gb 6gb ram camera tripla de ate 50mp selfie de 12mp ip67 super amoled 6.7&#39;&#39; nfc recursos ai android e se mercado livre ">
-      <article>
-        <div class="foto"><img src="img/ofr_491187e491.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
-        <div class="texto">
-          <p class="frase">PRA FUGIR DA FOFOCA DO VIZINHO 🤫</p>
-          <h2>Smartphone Samsung Galaxy A36 5G 128GB 6GB RAM Câmera Tripla de até 50MP Selfie de 12MP IP67 Super AMOLED 6.7&#39;&#39; NFC Recursos AI Android e Se</h2>
-          <p class="origem">Mercado Livre, enviada 20/12 às 22:00</p>
+          <p class="frase">SEU CARRO DEU A LOUCA? SOCORRO! 🚗</p>
+          <h2>Auxiliar de Partida Inteligente 12V Compressor de Ar Portátil Bosata-CAP11A Calibrador Bateria Pneu Inflador Digital Power Bank Lanterna LED</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 22:18</p>
             
         </div>
         <div class="valor">
           <span class="antes">
               <span class="queda">38% abaixo</span>
-              <span class="de">De <s>R$ 2.212,00</s></span>
+              <span class="de">De <s>R$ 399,99</s></span>
           </span>
-          <span class="por">R$ 1.367,00</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/smartphone-samsung-galaxy-a36-5g-128gb-6gb-ram-camera-tripla-de-ate-50mp-selfie-de-12mp-ip67-super-amoled-67-nfc-recursos-ai-android-e-seguranca-snapdragon-branco/p/MLB47109375?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+          <span class="por">R$ 247,99</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/auxiliar-de-partida-inteligente-12v-compressor-de-ar-portatil-bosata-cap11a-calibrador-bateria-pneu-inflador-digital-power-bank-lanterna-led-emergencia-chupeta-suv-carromoto-bicicleta-caminhonete-flex/p/MLB81071241?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="ventilador de teto com luz led silencioso controle remoto 86 cm 50hz/60hz branco abs 3 mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_5f9fa698ad.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE SUOR NA TESTA 🌬️</p>
+          <h2>Ventilador De Teto Com Luz Led Silencioso Controle Remoto 86 Cm 50hz/60hz Branco Abs 3</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 22:06</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">42% abaixo</span>
+              <span class="de">De <s>R$ 481,67</s></span>
+          </span>
+          <span class="por">R$ 279,36</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/ventilador-de-teto-com-luz-led-silencioso-controle-remoto-86-cm-50hz60hz-branco-abs-3/p/MLB66772165?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Magalu" data-cupom="0" data-busca="lavadora de roupas midea 19kg cesto inox 13 programas de lavagem branca ma512w190a/wk05, branco, 220v magalu ">
+      <article>
+        <div class="foto"><img src="img/ofr_8adab405cd.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">ADEUS, TANQUINHO DE GUERRA! 🧺</p>
+          <h2>Lavadora de Roupas Midea 19kg Cesto Inox 13 Programas de Lavagem Branca MA512W190A/WK05, Branco, 220V</h2>
+          <p class="origem">Magalu, enviada 25/12 às 21:45</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">33% abaixo</span>
+              <span class="de">De <s>R$ 2.829,90</s></span>
+          </span>
+          <span class="por">R$ 1.886,00</span>
+          <a class="ir" href="https://www.magazinevoce.com.br/magazineradardeofertasshop/lavadora-de-roupas-midea-19kg-cesto-inox-13-programas-de-lavagem-branca-ma512w190a-wk05/p/241962400/ed/lava/?seller_id=magazineluiza" target="_blank" rel="sponsored nofollow noopener">Ver no Magalu</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="espelho corpo inteiro organico 90x40 quarto pinterest grande organico mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_7415bbea9c.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA CHECAR SE O OUTFIT TÁ OK 🪞</p>
+          <h2>Espelho Corpo Inteiro Organico 90x40 Quarto Pinterest Grande Orgânico</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 21:35</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">76% abaixo</span>
+              <span class="de">De <s>R$ 299,00</s></span>
+          </span>
+          <span class="por">R$ 72,90</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/espelho-organico-lapidado-55x75cm-para-parede-de-banheiro-e-sala-moderno/p/MLB76691165?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="politriz automotiva angular profissional 7 1200w bpa1200 mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_5b148d9149.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SEU CARRO MAIS ESPELHADO QUE SEU LÁPIS 🚗</p>
+          <h2>Politriz Automotiva Angular Profissional 7 1200w Bpa1200</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 21:25</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">46% abaixo</span>
+              <span class="de">De <s>R$ 459,90</s></span>
+          </span>
+          <span class="por">R$ 247,89</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-3541528513-politriz-automotiva-angular-profissional-7-1200w-bpa1200-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="capa de chuva roupa conjunto para motoqueiro reforcada kit mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_695536ad5d.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA NUNCA MAIS CHEGAR ENCHARCADO 🌧️</p>
+          <h2>Capa De Chuva Roupa Conjunto Para Motoqueiro Reforçada Kit</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 21:15</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">50% abaixo</span>
+              <span class="de">De <s>R$ 310,00</s></span>
+          </span>
+          <span class="por">R$ 152,99</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-6897227760-capa-de-chuva-roupa-conjunto-para-motoqueiro-reforcada-kit-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="apple iphone 16e de 128 gb — preto amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_33d1f8a4dd.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SEU BOLSO CHORA MAS A FOTO SAI ÓTIMA 📱</p>
+          <h2>Apple Iphone 16e De 128 Gb — Preto</h2>
+          <p class="origem">Amazon, enviada 25/12 às 21:03</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">17% abaixo</span>
+              <span class="de">De <s>R$ 3.649,90</s></span>
+          </span>
+          <span class="por">R$ 3.039,00</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0DXR7GNWJ?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="smartphone samsung galaxy a36 5g 128gb 6gb ram camera tripla de ate 50mp selfie de 12mp ip67 super amoled 6.7&#39;&#39; nfc recursos ai android e se mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_a4041cdd18.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA TIRAR SELFIE ATÉ LAVANDO LOUÇA 📱</p>
+          <h2>Smartphone Samsung Galaxy A36 5g 128gb 6gb Ram Câmera Tripla De Até 50mp Selfie De 12mp Ip67 Super Amoled 6.7&#39;&#39; Nfc Recursos Ai Android E Se</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 20:33</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">44% abaixo</span>
+              <span class="de">De <s>R$ 2.538,00</s></span>
+          </span>
+          <span class="por">R$ 1.399,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/smartphone-samsung-galaxy-a36-5g-128gb-6gb-ram-camera-tripla-de-ate-50mp-selfie-de-12mp-ip67-super-amoled-67-nfc-recursos-ai-android-e-seguranca-snapdragon-preto/p/MLB65952157?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="ventilador de coluna serie 1000 philips walita - cx1225 mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_f1b348bc87.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE ABANAR A CRIA COM O CADERNO 🌬️</p>
+          <h2>Ventilador De Coluna Série 1000 Philips Walita - Cx1225</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 20:22</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">53% abaixo</span>
+              <span class="de">De <s>R$ 810,00</s></span>
+          </span>
+          <span class="por">R$ 379,90</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/ventilador-de-coluna-serie-1000-philips-walita-cx1225/p/MLB69225042?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="modulo amplificador taramps ds 800x4 800w rms para som automotivo de 4 canais e 2 ohms mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_a15800f3d4.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">VIZINHO ODEIA ESSE SOM 🔊</p>
+          <h2>Módulo Amplificador Taramps DS 800X4 800W RMS para Som Automotivo de 4 Canais e 2 Ohms</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 20:12</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">27% abaixo</span>
+              <span class="de">De <s>R$ 499,00</s></span>
+          </span>
+          <span class="por">R$ 359,91</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/modulo-amplificador-taramps-ds-800x4-800w-rms-para-som-automotivo-de-4-canais-e-2-ohms/p/MLB23903930?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="celular samsung galaxy a17, 128gb, 4gb ram - preto mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_2b5a97d403.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA SALVAR AS FOTO TRENTO 📱</p>
+          <h2>Celular Samsung Galaxy A17, 128gb, 4gb Ram - Preto</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 20:01</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">38% abaixo</span>
+              <span class="de">De <s>R$ 1.499,00</s></span>
+          </span>
+          <span class="por">R$ 920,55</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/celular-samsung-galaxy-a17-128gb-4gb-ram-preto/p/MLB65114795?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
         </div>
       </article>
     </li>
     <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="ventilador de mesa arno air force va46 40cm 6 pas mercado livre ">
       <article>
-        <div class="foto"><img src="img/ofr_fe038ca272.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="foto"><img src="img/ofr_64266a9345.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
         <div class="texto">
-          <p class="frase">PARA QUEM TEM CALOR ATÉ PENSANDO 🌬️</p>
+          <p class="frase">PARA SOPRAR SO A SUA EX 🤫</p>
           <h2>Ventilador De Mesa Arno Air Force Va46 40cm 6 Pás</h2>
-          <p class="origem">Mercado Livre, enviada 20/12 às 21:49</p>
+          <p class="origem">Mercado Livre, enviada 25/12 às 19:50</p>
             
         </div>
         <div class="valor">
@@ -1716,64 +555,1166 @@ a:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border
               <span class="de">De <s>R$ 309,99</s></span>
           </span>
           <span class="por">R$ 247,99</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/ventilador-de-mesa-arno-air-force-va46-40cm-6-pas/p/MLB65072356?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+          <a class="ir" href="https://www.mercadolivre.com.br/ventilador-de-mesa-arno-air-force-va46-40cm-6-pas/p/MLB61323368?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
         </div>
       </article>
     </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="kit 2 camisetas masculinas hering super cotton ginga amazon ">
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="carregador portatil ipe pa para carro eletrico 10-20-32a 7 kw mercado livre ">
       <article>
-        <div class="foto"><img src="img/ofr_c9e6e157cb.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="foto"><img src="img/ofr_4c31a1aa2c.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
         <div class="texto">
-          <p class="frase">CAMISETA TÃO BOA QUE ATÉ EU FICO GATO 👕</p>
-          <h2>Kit 2 Camisetas Masculinas Hering Super Cotton Ginga</h2>
-          <p class="origem">Amazon, enviada 20/12 às 21:38</p>
+          <p class="frase">PARA NÃO EMPURRAR O CARRO NA RODOVIA 🚗</p>
+          <h2>Carregador Portátil IPE PA para Carro Elétrico 10-20-32A 7 kW</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 19:31</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">21% abaixo</span>
+              <span class="de">De <s>R$ 2.899,00</s></span>
+          </span>
+          <span class="por">R$ 2.282,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/carregador-portatil-ipe-pa-para-carro-eletrico-10-20-32a-7-kw/p/MLB46048426?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="amortecedor traseiro para honda cg 160 / titan / fan 150 mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_06c4f1d55e.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA SUA BUNDA NÃO SOFRER NA BURAQUEIRA 🏍️</p>
+          <h2>Amortecedor Traseiro Para Honda Cg 160 / Titan / Fan 150</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 19:20</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">48% abaixo</span>
+              <span class="de">De <s>R$ 168,62</s></span>
+          </span>
+          <span class="por">R$ 86,99</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/amortecedor-traseiro-para-honda-cg-160-titan-fan-150/p/MLB2090216456?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit jogo de ferramentas completo 122 pecas com soquetes chaves martelo trena alicate bits maleta tbnt13 the black tools mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_b6f07a104e.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA ESCONDER DO VIZINHO QUE PEDE EMPRESTADO 🔨</p>
+          <h2>Kit Jogo De Ferramentas Completo 122 Peças Com Soquetes Chaves Martelo Trena Alicate Bits Maleta TBNT13 The Black Tools</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 19:08</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">35% abaixo</span>
+              <span class="de">De <s>R$ 169,90</s></span>
+          </span>
+          <span class="por">R$ 109,98</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/kit-jogo-de-ferramentas-completo-122-pecas-com-soquetes-chaves-martelo-trena-alicate-bits-maleta-tbnt13-the-black-tools/p/MLB74952764?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="celular samsung galaxy a57 5g 128gb, 8gb ram, camera 50mp, ip68, super amoled 6.7&quot;, recursos ai - lilas mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_a6e462436a.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA FUGIR DA EX-SÓ NO ZAP 📱</p>
+          <h2>Celular Samsung Galaxy A57 5G 128GB, 8GB RAM, Câmera 50MP, IP68, Super AMOLED 6.7&quot;, Recursos AI - Lilás</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 18:37</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">47% abaixo</span>
+              <span class="de">De <s>R$ 3.799,00</s></span>
+          </span>
+          <span class="por">R$ 1.998,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/celular-samsung-galaxy-a57-5g-128gb-8gb-ram-camera-50mp-ip68-super-amoled-67-recursos-ai-lilas/p/MLB68213841?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="politriz e lixadeira einhell cc-po 1100/1 e vermelho 220v polimento carro mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_8630efa1d0.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA DE ABRAÇAR O CARRO NA HORA DE DAR BRILHO 🚗</p>
+          <h2>Politriz E Lixadeira Einhell Cc-po 1100/1 E Vermelho 220v Polimento Carro</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 18:27</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">60% abaixo</span>
+              <span class="de">De <s>R$ 665,00</s></span>
+          </span>
+          <span class="por">R$ 265,69</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/politriz-e-lixadeira-einhell-cc-po-11001-e-vermelho-220v-polimento-carro/p/MLB22797123?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="cadeirinha safety 1st, i-nxt, 0 a 36kg, com giro 360°, black urban mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_a845b520ca.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">GIRA MAIS QUE CARROSSEL 🔥</p>
+          <h2>Cadeirinha Safety 1st, i-NXT, 0 a 36kg, com Giro 360°, Black Urban</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 18:16</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">46% abaixo</span>
+              <span class="de">De <s>R$ 2.299,00</s></span>
+          </span>
+          <span class="por">R$ 1.230,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/cadeirinha-safety-1st-i-nxt-0-a-36kg-com-giro-360-black-urban/p/MLB19508447?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="kit 4 pacotes cafe especial torrado e moido coffee mais variedades: cerrado mineiro, arara, chapada de minas e classico - 100% arabica (4x25 amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_9383c9d1d3.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA ACORDAR ATÉ QUEM JÁ MORREU ☕</p>
+          <h2>Kit 4 Pacotes Café Especial Torrado E Moído Coffee Mais Variedades: Cerrado Mineiro, Arara, Chapada De Minas E Clássico - 100% Arábica (4x25</h2>
+          <p class="origem">Amazon, enviada 25/12 às 18:04</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">19% abaixo</span>
+              <span class="de">De <s>R$ 99,90</s></span>
+          </span>
+          <span class="por">R$ 80,73</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0CJT5FJ97?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="eda chaves combinadas 6 pecas eda preto amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_d0e95c16db.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA SUMIR COM QUALQUER PARAFUSO 🔧</p>
+          <h2>EDA Chaves Combinadas 6 Peças Eda Preto</h2>
+          <p class="origem">Amazon, enviada 25/12 às 17:54</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">26% abaixo</span>
+              <span class="de">De <s>R$ 29,90</s></span>
+          </span>
+          <span class="por">R$ 22,00</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0778WWZ6G?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="santa edwiges panettone recheado trufado com gotas de chocolate 500g amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_dcad8ecf0a.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">DIETA DE ENGORDA APROVADA 🍫</p>
+          <h2>Santa Edwiges Panettone Recheado Trufado Com Gotas De Chocolate 500g</h2>
+          <p class="origem">Amazon, enviada 25/12 às 17:33</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">32% abaixo</span>
+              <span class="de">De <s>R$ 69,90</s></span>
+          </span>
+          <span class="por">R$ 47,40</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B088RK7GB2?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="compressor de ar portatil 150 psi com auxiliar de partida 8000mah usb-c mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_c449cc5bed.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE EMPURRAR CARRO NO TRANCO 🚗💨</p>
+          <h2>Compressor De Ar Portátil 150 PSI Com Auxiliar De Partida 8000mAh USB-C</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 17:24</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">51% abaixo</span>
+              <span class="de">De <s>R$ 299,88</s></span>
+          </span>
+          <span class="por">R$ 144,52</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/compressor-de-ar-portatil-150-psi-com-auxiliar-de-partida-8000mah-usb-c/p/MLB85264796?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="1" data-busca="kit 2 radios comunicadores baofeng uv-5r mini multibanda 5w programacao por app bateria 1600mah carregamento usb-c preto 7.4v mercado livre ative no anuncio">
+      <article>
+        <div class="foto"><img src="img/ofr_7586a701ce.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">ACHADINHO DO DIA 🔎</p>
+          <h2>Kit 2 Rádios Comunicadores Baofeng Uv-5r Mini Multibanda 5w Programação Por App Bateria 1600mah Carregamento Usb-c Preto 7.4v</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 17:13</p>
+            <p class="cupom">Cupom <strong translate="no">ATIVE NO ANÚNCIO</strong></p>
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">18% abaixo</span>
+              <span class="de">De <s>R$ 232,72</s></span>
+          </span>
+          <span class="por">R$ 189,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/kit-2-radios-comunicadores-baofeng-uv-5r-mini-multibanda-5w-programacao-por-app-bateria-1600mah-carregamento-usb-c-preto-74v/p/MLB2078631948?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="mixer 3 em 1, 500w, 2 velocidades, bmx400, preto, 220v, britania amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_518470d069.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA BATER TUDO MENOS A SUA META 🌪️</p>
+          <h2>Mixer 3 Em 1, 500w, 2 Velocidades, Bmx400, Preto, 220v, Britânia</h2>
+          <p class="origem">Amazon, enviada 25/12 às 16:51</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">21% abaixo</span>
+              <span class="de">De <s>R$ 149,90</s></span>
+          </span>
+          <span class="por">R$ 119,00</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B097KQWJKZ?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="base de carregamento do dualsense - playstation 5 amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_60974fc6ee.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE CONTROLE DESLIGADO NO CHÃO 🎮</p>
+          <h2>Base De Carregamento Do Dualsense - Playstation 5</h2>
+          <p class="origem">Amazon, enviada 25/12 às 16:41</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">19% abaixo</span>
+              <span class="de">De <s>R$ 219,90</s></span>
+          </span>
+          <span class="por">R$ 179,00</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B09JH4PD8Q?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="camiseta john john relaxed fit stole my soul off-white mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_fad6e4ba75.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA ROUBAR A ALMA COM ESTILO 👻</p>
+          <h2>Camiseta John John Relaxed Fit Stole My Soul Off-white</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 16:31</p>
             
         </div>
         <div class="valor">
           <span class="antes">
               <span class="queda">20% abaixo</span>
-              <span class="de">De <s>R$ 49,90</s></span>
+              <span class="de">De <s>R$ 119,90</s></span>
           </span>
-          <span class="por">R$ 39,90</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0H7FMSZHL?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+          <span class="por">R$ 96,00</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-5181768624-camiseta-john-john-relaxed-fit-stole-my-soul-off-white-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
         </div>
       </article>
     </li>
-    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="ar condicionado tcl inverter 9000 btu frio ai eco savein ai amazon ">
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="compressor de ar compacto 150 psi para pneus de portatil leves air pump auxiliar de partida veiculos e powerbank mercado livre ">
       <article>
-        <div class="foto"><img src="img/ofr_f76c09f7a2.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="foto"><img src="img/ofr_bf1d200d6c.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
         <div class="texto">
-          <p class="frase">CHUPA CALOR DO CAPETA! 🥵</p>
-          <h2>Ar Condicionado Tcl Inverter 9000 Btu Frio Ai Eco Savein Ai</h2>
-          <p class="origem">Amazon, enviada 20/12 às 21:28</p>
+          <p class="frase">PARA ENCHER ATÉ O PNEU DA BICICLETA DA EX 🚲</p>
+          <h2>Compressor De Ar Compacto 150 Psi Para Pneus De Portátil Leves Air Pump Auxiliar De Partida Veículos E Powerbank</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 16:20</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">64% abaixo</span>
+              <span class="de">De <s>R$ 449,98</s></span>
+          </span>
+          <span class="por">R$ 157,99</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/compressor-de-ar-compacto-150-psi-para-pneus-de-portatil-leves-air-pump-auxiliar-de-partida-veiculos-e-powerbank/p/MLB66400142?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="downy amaciante concentrado frescor da primavera 1.5l, rende 6l, perfume com notas de flores e baunilha amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_f6f82b4b2e.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">ISSO NUNCA É DEMAIS EM CASA 🧼</p>
+          <h2>Downy Amaciante Concentrado Frescor Da Primavera 1.5l, Rende 6l, Perfume Com Notas De Flores E Baunilha</h2>
+          <p class="origem">Amazon, enviada 25/12 às 16:10</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">40% abaixo</span>
+              <span class="de">De <s>R$ 39,90</s></span>
+          </span>
+          <span class="por">R$ 23,99</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B08553P1JV?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="oximetro digital de dedo, medidor saturacao sangue, pilha, avibes amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_2e3ed6cace.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA SABER SE VOCÊ AINDA ESTÁ VIVO 🫀</p>
+          <h2>Oxímetro Digital de Dedo, Medidor Saturação Sangue, Pilha, AVIBES</h2>
+          <p class="origem">Amazon, enviada 25/12 às 15:59</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">25% abaixo</span>
+              <span class="de">De <s>R$ 29,90</s></span>
+          </span>
+          <span class="por">R$ 22,41</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0D4RBRM71?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="hisense smart tv 4k 65&quot; polegadas 65a6nv amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_e342219440.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CINEMA EM CASA SEM SAIR DO SOFÁ 🍿</p>
+          <h2>Hisense Smart TV 4K 65&quot; Polegadas 65A6NV</h2>
+          <p class="origem">Amazon, enviada 25/12 às 15:49</p>
             
         </div>
         <div class="valor">
           <span class="antes">
               <span class="queda">17% abaixo</span>
-              <span class="de">De <s>R$ 1.999,90</s></span>
+              <span class="de">De <s>R$ 3.599,90</s></span>
           </span>
-          <span class="por">R$ 1.663,19</span>
-          <a class="ir" href="https://www.amazon.com.br/dp/B0HNQMLZMQ?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+          <span class="por">R$ 2.999,99</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0FNY1RZ3V?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
         </div>
       </article>
     </li>
-    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="piscina mor 5200 litros circular bege mercado livre ">
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="smartphone motorola edge 60 neo 5g - 512gb 12gb ram + 12gb ram boost, 50mp sony camera moto ai e tela 1.5k super hd - cinza mercado livre ">
       <article>
-        <div class="foto"><img src="img/ofr_b74d80dc0e.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="foto"><img src="img/ofr_a509c3f72f.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
         <div class="texto">
-          <p class="frase">PARA AFOGAR AS MÁGOAS 🏊‍♂️</p>
-          <h2>Piscina Mor 5200 Litros Circular Bege</h2>
-          <p class="origem">Mercado Livre, enviada 20/12 às 21:07</p>
+          <p class="frase">CELULAR QUE FAZ TUDO MENOS CAFÉ ☕</p>
+          <h2>Smartphone Motorola Edge 60 Neo 5g - 512gb 12gb Ram + 12gb Ram Boost, 50mp Sony Camera Moto Ai E Tela 1.5k Super Hd - Cinza</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 15:39</p>
             
         </div>
         <div class="valor">
           <span class="antes">
-              <span class="queda">29% abaixo</span>
-              <span class="de">De <s>R$ 899,90</s></span>
+              <span class="queda">46% abaixo</span>
+              <span class="de">De <s>R$ 3.999,00</s></span>
           </span>
-          <span class="por">R$ 636,91</span>
-          <a class="ir" href="https://www.mercadolivre.com.br/piscina-mor-5200-litros-circular-bege/p/MLB54083752?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+          <span class="por">R$ 2.159,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/smartphone-motorola-edge-60-neo-5g-512gb-12gb-ram-12gb-ram-boost-50mp-sony-camera-moto-ai-e-tela-15k-super-hd-cinza/p/MLB58590205?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="micro-ondas consul 23 litros funcao marmita - cms23a mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_5c68fbee47.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE COMIDA FRIA NO MEIO 🥶</p>
+          <h2>Micro-ondas Consul 23 Litros Função Marmita - CMS23A</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 15:28</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">19% abaixo</span>
+              <span class="de">De <s>R$ 589,00</s></span>
+          </span>
+          <span class="por">R$ 474,05</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/micro-ondas-consul-23-litros-funcao-marmita-cms23a/p/MLB69355197?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="compressor de ar portatil auxiliar partida powerbank digital recarregavel usb-c com calibrador inflador car air pump pneu de carro moto bike mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_51f569f1a1.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SALVE SEU PNEU ANTES DA PATROA 🚗 🚨</p>
+          <h2>Compressor De Ar Portátil Auxiliar Partida Powerbank Digital Recarregável Usb-c Com Calibrador Inflador Car Air Pump Pneu De Carro Moto Bike</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 15:18</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">64% abaixo</span>
+              <span class="de">De <s>R$ 499,98</s></span>
+          </span>
+          <span class="por">R$ 175,99</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/compressor-de-ar-portatil-auxiliar-partida-powerbank-digital-recarregavel-usb-c-com-calibrador-inflador-car-air-pump-pneu-de-carro-moto-bike-bola-piscina-pratico/p/MLB86761489?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 4 cuecas boxer mash poliamida sem costura box original mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_f4b7ed2edc.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHELSEA NÃO TEM TANTO PANO ASSIM 🩲</p>
+          <h2>Kit 4 Cuecas Boxer Mash Poliamida Sem Costura Box Original</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 15:07</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">63% abaixo</span>
+              <span class="de">De <s>R$ 165,05</s></span>
+          </span>
+          <span class="por">R$ 59,78</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-5186467460-kit-4-cuecas-boxer-mash-poliamida-sem-costura-box-original-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 2 pneus 175/70r14 goodyear assurance maxlife 88t indice de velocidade t mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_b799ab2744.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA O CARRO NÃO ANDAR DE TÊNIS 🚗</p>
+          <h2>Kit 2 Pneus 175/70r14 Goodyear Assurance Maxlife 88t Índice de velocidade T</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 14:57</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">18% abaixo</span>
+              <span class="de">De <s>R$ 972,71</s></span>
+          </span>
+          <span class="por">R$ 796,65</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/kit-2-pneus-17570r14-goodyear-assurance-maxlife-88t-indice-de-velocidade-t/p/MLB27923633?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="kit hot wheels® com 5 veiculos metalicos tematicos surtidos de 7 cm, cheios de detalhes e estilo. perfeito para colecionar, brincar e amplia amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_dd32ddb470.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA CRIANÇAS E MARMANJOS 🚗</p>
+          <h2>Kit Hot Wheels® com 5 veículos metálicos temáticos surtidos de 7 cm, cheios de detalhes e Estilo. Perfeito para colecionar, brincar e amplia</h2>
+          <p class="origem">Amazon, enviada 25/12 às 14:55</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">38% abaixo</span>
+              <span class="de">De <s>R$ 109,90</s></span>
+          </span>
+          <span class="por">R$ 68,40</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B0FHKKZ31K?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="fritadeira air fryer philco paf12a preto com acabamento em inox mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_ff9cfdd041.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA FRITAR ATÉ SEU PASSADO 🍟</p>
+          <h2>Fritadeira Air Fryer Philco Paf12a Preto Com Acabamento Em Inox</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 14:45</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">17% abaixo</span>
+              <span class="de">De <s>R$ 539,90</s></span>
+          </span>
+          <span class="por">R$ 449,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/fritadeira-air-fryer-philco-paf12a-preto-com-acabamento-em-inox/p/MLB63227354?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="3 und wd40 spray produto multiuso lubrifica desengripa 300ml mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_1cb5756f26.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SALVA ATÉ PORTA RANGENDO 🚪</p>
+          <h2>3 Und Wd40 Spray Produto Multiuso Lubrifica Desengripa 300ml</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 14:35</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">54% abaixo</span>
+              <span class="de">De <s>R$ 220,71</s></span>
+          </span>
+          <span class="por">R$ 100,44</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/3-und-wd40-spray-produto-multiuso-lubrifica-desengripa-300ml/p/MLB34066815?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="camera veicular ddpai n3 pro gps gps sensor g visao noturna frontal e traseira 3k+1080p fhd dash cam dupla para carros com aplicativo wi-fi mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_e775f51214.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA ACHAR QUEM RISCARÃO SEU CARRO 📸</p>
+          <h2>Câmera Veicular DDPAI N3 Pro GPS GPS Sensor G Visão Noturna Frontal e Traseira 3K+1080P FHD Dash Cam Dupla para carros com Aplicativo Wi-Fi</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 14:24</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">38% abaixo</span>
+              <span class="de">De <s>R$ 1.069,00</s></span>
+          </span>
+          <span class="por">R$ 655,49</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/camera-veicular-ddpai-n3-pro-gps-gps-sensor-g-visao-noturna-frontal-e-traseira-3k1080p-fhd-dash-cam-dupla-para-carros-com-aplicativo-wi-fi-integrado-wdr-ngulo-amplo-de-143/p/MLB36484740?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="auxiliar partida veicular 12000mahcompressor ar emergencia 6 em 1 inteligente para carro, moto e bicicleta com lanterna e power mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_85e1be24a4.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SOCORRO, O PNEU MURCHOU DE NOVO?! 🚗💨</p>
+          <h2>Auxiliar Partida Veicular 12000mahcompressor Ar Emergencia 6 em 1 Inteligente para Carro, Moto e Bicicleta com Lanterna e Power</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 14:14</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">53% abaixo</span>
+              <span class="de">De <s>R$ 558,00</s></span>
+          </span>
+          <span class="por">R$ 258,99</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/auxiliar-partida-veicular-12000mahcompressor-ar-emergencia-6-em-1-inteligente-para-carro-moto-e-bicicleta-com-lanterna-e-power/p/MLB79830542?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="relogio de pulso orinet premium xii1159 com corria de aco inoxidavel cor prateado - fondo branco mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_5e0c8a264b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA QUEM SÓ SABE SE ATRASAR ⌚</p>
+          <h2>Relógio De Pulso Orinet Premium Xii1159 Com Corria De Aço Inoxidável Cor Prateado - Fondo Branco</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 14:02</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">22% abaixo</span>
+              <span class="de">De <s>R$ 49,90</s></span>
+          </span>
+          <span class="por">R$ 39,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/relogio-de-pulso-orinet-premium-xii1159-com-corria-de-aco-inoxidavel-cor-prateado-fondo-branco/p/MLB27121027?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="espremedor frutas suco eletrico portatil epsilon para laranja e limao 400ml recarregavel usb mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_b609d3703f.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SUCO DE LARANJA SEM FAZER ACADEMIA 🍊</p>
+          <h2>Espremedor Frutas Suco Elétrico Portatil Epsilon Para Laranja E Limão 400ml Recarregável Usb</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 13:52</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">20% abaixo</span>
+              <span class="de">De <s>R$ 59,90</s></span>
+          </span>
+          <span class="por">R$ 48,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/espremedor-frutas-suco-eletrico-portatil-epsilon-para-laranja-e-limao-400ml-recarregavel-usb/p/MLB77105201?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 8 camisas sandrini dry- fit masculina caminhada academia mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_dd2f6478e9.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE SUAR MAIS QUE TAMPA DE PANELA 🥵</p>
+          <h2>Kit 8 Camisas Sandrini Dry- Fit Masculina Caminhada Academia</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 13:41</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">22% abaixo</span>
+              <span class="de">De <s>R$ 139,90</s></span>
+          </span>
+          <span class="por">R$ 109,00</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-3919297417-kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="panelux panela de pressao 10,0l classic polida amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_d75038831e.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA COZINHAR UM BOI INTEIRO 🐂</p>
+          <h2>Panelux Panela de Pressão 10,0l Classic Polida</h2>
+          <p class="origem">Amazon, enviada 25/12 às 13:30</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">19% abaixo</span>
+              <span class="de">De <s>R$ 169,90</s></span>
+          </span>
+          <span class="por">R$ 137,73</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B076BCS27G?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Amazon" data-cupom="0" data-busca="frigideira reta tramontina paris em aluminio com revestimento interno e externo em antiaderente starflon max vermelho com tampa de vidro 24 amazon ">
+      <article>
+        <div class="foto"><img src="img/ofr_6d0fe21f81.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA FRITAR TUDO SEM GRUDAR NA ALMA 🍳</p>
+          <h2>Frigideira Reta Tramontina Paris em Alumínio com Revestimento Interno e Externo em Antiaderente Starflon Max Vermelho com Tampa de Vidro 24</h2>
+          <p class="origem">Amazon, enviada 25/12 às 13:20</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">35% abaixo</span>
+              <span class="de">De <s>R$ 165,36</s></span>
+          </span>
+          <span class="por">R$ 108,31</span>
+          <a class="ir" href="https://www.amazon.com.br/dp/B09Y77F3C4?tag=obaixoujavitrine-20" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 4 pneus 205/65r15 continental powercontact 2 94t aro 15 mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_7ebbc57e95.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA ANDAR SEM VIRAR PATINETE 🚗</p>
+          <h2>Kit 4 Pneus 205/65R15 Continental PowerContact 2 94T Aro 15</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 13:10</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">20% abaixo</span>
+              <span class="de">De <s>R$ 2.699,00</s></span>
+          </span>
+          <span class="por">R$ 2.159,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/kit-4-pneus-20565r15-continental-powercontact-2-94t-aro-15/p/MLB34100911?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="bracelete prata de lei corrente de links mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_f44569e82e.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA FINGIR COSTUME NA PADARIA 💍</p>
+          <h2>Bracelete Prata De Lei Corrente De Links</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 12:48</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">18% abaixo</span>
+              <span class="de">De <s>R$ 429,90</s></span>
+          </span>
+          <span class="por">R$ 354,00</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-5431784832-bracelete-prata-de-lei-corrente-de-links-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="batedeira planetaria philco 900w 5l preta 12 velocidades turbo pbp90a mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_31990a426e.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE PASSAR VERGONHA BATENDO BOLO NA MÃO 🎂</p>
+          <h2>Batedeira Planetária Philco 900W 5L Preta 12 Velocidades Turbo PBP90A</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 12:38</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">26% abaixo</span>
+              <span class="de">De <s>R$ 379,90</s></span>
+          </span>
+          <span class="por">R$ 278,91</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/batedeira-planetaria-philco-900w-5l-preta-12-velocidades-turbo-pbp90a/p/MLB49848921?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="smartphone motorola moto g max 5g 256gb 8gb ram camera principal 200mp + 8mp camera frontal 32mp tela 6.8&quot; bateria 5200 mah- azul claro mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_ccd38bb7ba.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA TIRAR FOTO ATÉ DA LUA 📸</p>
+          <h2>Smartphone Motorola Moto G Max 5G 256GB 8GB RAM Câmera Principal 200MP + 8MP Câmera Frontal 32MP Tela 6.8&quot; Bateria 5200 mAh- Azul Claro</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 12:27</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">23% abaixo</span>
+              <span class="de">De <s>R$ 2.355,00</s></span>
+          </span>
+          <span class="por">R$ 1.799,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/smartphone-motorola-moto-g-max-5g-256gb-8gb-ram-camera-principal-200mp-8mp-camera-frontal-32mp-tela-68-bateria-5200-mah-azul-claro/p/MLB69700673?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="auxiliar de partida carro 6000a carregador de bateria portatil e compressor ar inteligente 150 psi xingwon com power bank 35000mah com infla mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_a825e37b14.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SALVA ESSA BOMBA ANTES DA BATERIA MORRER 🚗💨</p>
+          <h2>Auxiliar de Partida Carro 6000A Carregador De Bateria Portatil e Compressor Ar Inteligente 150 PSI XINGWON com Power Bank 35000mAh Com Infla</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 12:17</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">52% abaixo</span>
+              <span class="de">De <s>R$ 399,00</s></span>
+          </span>
+          <span class="por">R$ 189,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/auxiliar-de-partida-carro-6000a-carregador-de-bateria-portatil-e-compressor-ar-inteligente-150-psi-xingwon-com-power-bank-35000mah-com-inflador-rapido-e-luz-led-para-motocicletas-carros-e-automovel/p/MLB76296980?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="ar condicionado portatil kian 9000 btus controle remoto mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_8228892f90.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHORA MAIS CALOR 🥶</p>
+          <h2>Ar Condicionado Portátil Kian 9000 Btus Controle Remoto</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 12:06</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">39% abaixo</span>
+              <span class="de">De <s>R$ 3.799,00</s></span>
+          </span>
+          <span class="por">R$ 2.299,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/ar-condicionado-portatil-kian-9000-btus-controle-remoto/p/MLB88659640?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="celular samsung galaxy s25 fe jetblack 256gb mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_c0d61f5847.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA QUEM SÓ SABE USAR O TIKTOK 📱</p>
+          <h2>Celular Samsung Galaxy S25 Fe Jetblack 256gb</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 11:55</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">42% abaixo</span>
+              <span class="de">De <s>R$ 5.799,00</s></span>
+          </span>
+          <span class="por">R$ 3.325,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/celular-samsung-galaxy-s25-fe-jetblack-256gb/p/MLB66224096?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 2 pneus 205/55r17 91v pirelli scorpion indice de velocidade v mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_c45410f27b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE PNEU CARECA NA PISTA 🛞</p>
+          <h2>Kit 2 Pneus 205/55r17 91v Pirelli Scorpion Índice de velocidade V</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 11:44</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">56% abaixo</span>
+              <span class="de">De <s>R$ 2.499,00</s></span>
+          </span>
+          <span class="por">R$ 1.111,36</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/kit-2-pneus-20555r17-91v-pirelli-scorpion-indice-de-velocidade-v/p/MLB28789415?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="compressor de ar portatil digital com auxiliar de partida e powerbank mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_c928516111.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SALVA-VIDAS QUANDO O PNEU PEDIR AR 🚗💨</p>
+          <h2>Compressor de Ar Portátil Digital com Auxiliar de Partida e Powerbank</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 11:37</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">61% abaixo</span>
+              <span class="de">De <s>R$ 499,98</s></span>
+          </span>
+          <span class="por">R$ 193,99</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/compressor-de-ar-portatil-digital-com-auxiliar-de-partida-e-powerbank/p/MLB79086013?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="hieha l8 auxiliar de partida 4000a 12v 4 em 1 com compressor 150 psi, power bank 15000mah e lanterna led mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_fceda0d105.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHUPETA DE CARRO MAIS FORTE QUE A DO SEU EX ⚡</p>
+          <h2>Hieha L8 Auxiliar de Partida 4000A 12V 4 em 1 com Compressor 150 PSI, Power Bank 15000mAh e Lanterna LED</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 11:34</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">25% abaixo</span>
+              <span class="de">De <s>R$ 489,99</s></span>
+          </span>
+          <span class="por">R$ 366,99</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/hieha-l8-auxiliar-de-partida-4000a-12v-4-em-1-com-compressor-150-psi-power-bank-15000mah-e-lanterna-led/p/MLB75501619?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="fone de ouvido bluetooth dapon h02d,modo sem fio e p2 3,5mm, dobravel, almofadas macias,microfone integrado, controle no fone, carregamento mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_1cdde19dde.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE CABO ENROLADO NO BOLSO! 🎧</p>
+          <h2>Fone De Ouvido Bluetooth Dapon H02d,modo Sem Fio E P2 3,5mm, Dobrável, Almofadas Macias,microfone Integrado, Controle No Fone, Carregamento</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 11:23</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">17% abaixo</span>
+              <span class="de">De <s>R$ 89,90</s></span>
+          </span>
+          <span class="por">R$ 75,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/fone-de-ouvido-bluetooth-dapon-h02dmodo-sem-fio-e-p2-35mm-dobravel-almofadas-maciasmicrofone-integrado-controle-no-fone-carregamento-tipo-c-preto/p/MLB24117280?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="carregador portatil veicular 7kw 32a tipo 2 app tuya wi-fi cabo 5m com adaptador 20a compativel com byd dolphin e volvo tayniu infinity mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_207ce5e12c.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA NÃO EMPURRAR O CARRO ATÉ EM CASA 🚗</p>
+          <h2>Carregador Portátil Veicular 7kW 32A Tipo 2 App Tuya Wi-Fi Cabo 5m com Adaptador 20A Compatível com BYD Dolphin e Volvo TAYNIU Infinity</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 11:05</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">47% abaixo</span>
+              <span class="de">De <s>R$ 3.017,00</s></span>
+          </span>
+          <span class="por">R$ 1.581,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/carregador-portatil-veicular-7kw-32a-tipo-2-app-tuya-wi-fi-cabo-5m-com-adaptador-20a-compativel-com-byd-dolphin-e-volvo-tayniu-infinity/p/MLB75467033?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit hidrabene k-glass serum completo tratamento facial mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_6f2204ee47.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA PARECER MAIS JOVEM QUE SEU BOLETO 🧐</p>
+          <h2>Kit Hidrabene K-glass Sérum Completo Tratamento Facial</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 11:02</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">72% abaixo</span>
+              <span class="de">De <s>R$ 799,60</s></span>
+          </span>
+          <span class="por">R$ 217,80</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/kit-hidrabene-k-glass-serum-completo-tratamento-facial/p/MLB2124293289?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="alto falante subwoofer 12 pol bomber bicho papao 600w 4 ohms cor preto 12&quot; bobina simples mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_c80c29ca6e.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA ACORDAR ATÉ O SÍNDICO 🔊</p>
+          <h2>Alto Falante Subwoofer 12 Pol Bomber Bicho Papão 600w 4 Ohms Cor Preto 12&quot; Bobina Simples</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 10:52</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">44% abaixo</span>
+              <span class="de">De <s>R$ 493,09</s></span>
+          </span>
+          <span class="por">R$ 275,69</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/alto-falante-subwoofer-12-pol-bomber-bicho-papao-600w-4-ohms-cor-preto-12-bobina-simples/p/MLB29613975?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit 2 pneus 205/55r17 continental contipowercontact 91v aro 17 mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_4b79230b47.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PNEU NOVO PRA NÃO CHORAR NO LIXÃO 🛞</p>
+          <h2>Kit 2 Pneus 205/55R17 Continental ContiPowerContact 91V Aro 17</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 10:42</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">25% abaixo</span>
+              <span class="de">De <s>R$ 1.856,00</s></span>
+          </span>
+          <span class="por">R$ 1.386,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/kit-2-pneus-20555r17-continental-contipowercontact-91v-aro-17/p/MLB27908501?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="intercomunicador bluetooth para capacete de moto v10 com fone sem fio e led rgb mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_d54dae2acd.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">P/ FALAR SOZINHO NO TRÂNSITO 🎧</p>
+          <h2>Intercomunicador Bluetooth para Capacete de Moto V10 com Fone Sem Fio e LED RGB</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 10:38</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">48% abaixo</span>
+              <span class="de">De <s>R$ 69,90</s></span>
+          </span>
+          <span class="por">R$ 36,34</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/intercomunicador-bluetooth-para-capacete-de-moto-v10-com-fone-sem-fio-e-led-rgb/p/MLB85063602?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="radio carro frente removivel bluetooth usb jbl celebrity150 mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_4e5379a974.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA NÃO OUVIR A SOGRA NO BANCO DE TRÁS 📻</p>
+          <h2>Rádio Carro Frente Removível Bluetooth Usb Jbl Celebrity150</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 10:31</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">44% abaixo</span>
+              <span class="de">De <s>R$ 499,00</s></span>
+          </span>
+          <span class="por">R$ 275,52</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/radio-carro-frente-removivel-bluetooth-usb-jbl-celebrity150/p/MLB61403497?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit pneu ira bunker 90/90-19 e 110/90-17 + 2 camara bros/xre mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_0ba545d7ea.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA NÃO FICAR EMPURRANDO A MOTO 🏍️</p>
+          <h2>Kit Pneu Ira Bunker 90/90-19 E 110/90-17 + 2 Câmara Bros/xre</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 10:21</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">15% abaixo</span>
+              <span class="de">De <s>R$ 566,23</s></span>
+          </span>
+          <span class="por">R$ 479,26</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/kit-pneu-ira-bunker-9090-19-e-11090-17-2-camara-brosxre/p/MLB29382728?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="modulo amplificador taramps hd3000 de 3000w rms para som automotivo mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_bb147ec32f.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA ACORDAR A VIZINHANÇA 🔊</p>
+          <h2>Módulo Amplificador Taramps HD3000 de 3000W RMS para Som Automotivo</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 09:57</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">55% abaixo</span>
+              <span class="de">De <s>R$ 1.200,00</s></span>
+          </span>
+          <span class="por">R$ 540,04</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/modulo-amplificador-taramps-hd3000-de-3000w-rms-para-som-automotivo/p/MLB23753074?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="par pneu moto 120/70-17 + 180/55-17 tl diablo pirelli sport 58+73w tl road mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_7820a78715.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA CANTAR PNEU NO ASFALTO 🏍️</p>
+          <h2>Par Pneu Moto 120/70-17 + 180/55-17 Tl Diablo Pirelli Sport 58+73w Tl Road</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 09:50</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">52% abaixo</span>
+              <span class="de">De <s>R$ 2.643,00</s></span>
+          </span>
+          <span class="por">R$ 1.260,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/par-pneu-moto-12070-17-18055-17-tl-diablo-pirelli-sport-5873w-tl-road/p/MLB43442024?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="central multimidia universal automotiva 7 ips touch carplay/android auto sem fio 1 din espelha bluetooth usb aux luzes neon com camera preto mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_c867147456.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PARA VIRAR A SUA SALA DE ESTAR 🚗💨</p>
+          <h2>Central Multimídia Universal Automotiva 7 Ips Touch CarPlay/Android Auto sem fio 1 Din Espelha Bluetooth Usb Aux Luzes Néon Com Câmera Preto</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 09:47</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">43% abaixo</span>
+              <span class="de">De <s>R$ 699,00</s></span>
+          </span>
+          <span class="por">R$ 397,99</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/central-multimidia-universal-automotiva-7-ips-touch-carplayandroid-auto-sem-fio-1-din-espelha-bluetooth-usb-aux-luzes-neon-com-camera-preto/p/MLB69728057?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="4 litros oleo de motor semi-sintetico 15w40 gtx ultraclean mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_75c0172ff3.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">CHEGA DE FRITAR O MOTOR NO TRÂNSITO 🚗</p>
+          <h2>4 Litros Óleo De Motor Semi-sintético 15w40 Gtx Ultraclean</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 09:40</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">23% abaixo</span>
+              <span class="de">De <s>R$ 250,69</s></span>
+          </span>
+          <span class="por">R$ 191,40</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/4-litros-oleo-de-motor-semi-sintetico-15w40-gtx-ultraclean/p/MLB70077810?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="eliminador de rabeta articulado p/ cb twister 250 (2016 a 2022) preto mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_70a2b09bb7.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">SUA TWISTER MAIS ENXUTA QUE EX NA DIETA 🏍️</p>
+          <h2>Eliminador de Rabeta Articulado p/ CB Twister 250 (2016 a 2022) Preto</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 09:36</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">44% abaixo</span>
+              <span class="de">De <s>R$ 179,90</s></span>
+          </span>
+          <span class="por">R$ 98,99</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/eliminador-de-rabeta-articulado-p-cb-twister-250-2016-a-2022-preto/p/MLB70107312?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="pneu farroad frd96 225/75r16 vans utilitario 16&#39;&#39; carga pesada xl 2 unidades mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_36af6f3f91.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA VAN NÃO CHORAR NA SUBIDA 🚐</p>
+          <h2>Pneu Farroad FRD96 225/75R16 Vans Utilitário 16&#39;&#39; Carga Pesada XL 2 Unidades</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 09:29</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">24% abaixo</span>
+              <span class="de">De <s>R$ 1.889,00</s></span>
+          </span>
+          <span class="por">R$ 1.422,00</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/pneu-farroad-frd96-22575r16-vans-utilitario-16-carga-pesada-xl-2-unidades/p/MLB28624610?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="kit amortecedor traseiro dianteiro original spin onix cobalt mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_b80daeb053.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">BAIXOU BONITO 👀</p>
+          <h2>Kit Amortecedor Traseiro Dianteiro Original Spin Onix Cobalt</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 09:15</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">32% abaixo</span>
+              <span class="de">De <s>R$ 1.427,00</s></span>
+          </span>
+          <span class="por">R$ 956,99</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-4165368271-kit-amortecedor-traseiro-dianteiro-original-spin-onix-cobalt-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="pacote de filme instantaneo fujifilm instax mini de 100 folhas mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_bfa61c182b.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA IMPRIMIR ATÉ A ALMA 📸</p>
+          <h2>Pacote de filme instantâneo Fujifilm Instax Mini de 100 folhas</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 09:05</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">31% abaixo</span>
+              <span class="de">De <s>R$ 799,00</s></span>
+          </span>
+          <span class="por">R$ 546,52</span>
+          <a class="ir" href="https://www.mercadolivre.com.br/pacote-de-filme-instantaneo-fujifilm-instax-mini-de-100-folhas/p/MLB37567447?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="capa de chuva para calcados impermeavel bota motociclista mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_2ea706f288.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">ADEUS TÊNIS MOLHADO 🌧️</p>
+          <h2>Capa De Chuva Para Calçados Impermeável Bota Motociclista</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 08:35</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">52% abaixo</span>
+              <span class="de">De <s>R$ 59,00</s></span>
+          </span>
+          <span class="por">R$ 28,09</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-4767623241-capa-de-chuva-para-calcados-impermeavel-bota-motociclista-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+        </div>
+      </article>
+    </li>
+    <li class="oferta" data-loja="Mercado Livre" data-cupom="0" data-busca="capacete moto infantil protork liberty4 kids girls 54 menina mercado livre ">
+      <article>
+        <div class="foto"><img src="img/ofr_3e65199061.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+        <div class="texto">
+          <p class="frase">PRA SUA FILHINHA VIRAR PILOTO 👧</p>
+          <h2>Capacete Moto Infantil Protork Liberty4 Kids Girls 54 Menina</h2>
+          <p class="origem">Mercado Livre, enviada 25/12 às 08:33</p>
+            
+        </div>
+        <div class="valor">
+          <span class="antes">
+              <span class="queda">33% abaixo</span>
+              <span class="de">De <s>R$ 148,90</s></span>
+          </span>
+          <span class="por">R$ 98,89</span>
+          <a class="ir" href="https://produto.mercadolivre.com.br/MLB-1727650876-capacete-moto-infantil-protork-liberty4-kids-girls-54-menina-_JM?matt_word=baixoujavitrine&amp;matt_tool=53036082" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
         </div>
       </article>
     </li>
@@ -1787,6 +1728,15 @@ a:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border
     <p>As mesmas ofertas em formato de dados: <a href="ofertas.json">ofertas.json</a></p>
   </div>
 </footer>
+<aside class="balao" id="balao" aria-label="Convite para o grupo do WhatsApp" hidden>
+  <a class="balao-ir" href="https://chat.whatsapp.com/JCkrg5CCZIYBxN3w2ETFmJ" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 11.8a9.55 9.55 0 0 1-14 8.45l-5.15 1.4 1.42-5A9.55 9.55 0 1 1 21.5 11.8Z"/><path fill="currentColor" stroke="none" d="M8.6 6.6c.33 0 .5.14.62.45l1.05 2.35c.16.36.06.55-.14.84l-.76.92c-.15.18-.12.35 0 .55a8.04 8.04 0 0 0 3.72 3.13c.3.12.42.06.6-.16l1.04-1.31c.17-.22.39-.23.65-.12l2.28 1.1c.28.14.37.29.34.57-.09 1.67-1.33 2.56-2.77 2.56-2.45 0-6.7-2.44-8.42-6.28-.85-1.88-.37-3.52.86-4.42.24-.18.6-.18.93-.18Z"/></svg>
+    <span>Receba ofertas no WhatsApp</span>
+  </a>
+  <button type="button" class="balao-fechar" id="balao-fechar" aria-label="Fechar o convite do WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+</aside>
 <script>
 (function () {
   var barra = document.getElementById("filtros"), lista = document.getElementById("lista");
@@ -1828,6 +1778,28 @@ a:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border
   document.getElementById("limpar").addEventListener("click", function () { busca.value = ""; botoes[0].click(); });
   window.addEventListener("hashchange", doEndereco);
   doEndereco();
+})();
+// Convite preso embaixo da tela: so aparece depois que o botao do topo sai de vista.
+(function () {
+  var balao = document.getElementById("balao"), doTopo = document.querySelector(".entrar");
+  if (!balao || !doTopo) return;
+  var CHAVE = "baixouja.balao.fechado", PRAZO = 7 * 24 * 3600 * 1000, fechado = false;
+  try { fechado = Date.now() - Number(localStorage.getItem(CHAVE)) < PRAZO; } catch (e) {}
+  if (fechado) return;
+  function mostrar(sim) {
+    balao.hidden = !sim;
+    document.documentElement.classList.toggle("com-balao", sim);
+  }
+  document.getElementById("balao-fechar").addEventListener("click", function () {
+    fechado = true;
+    mostrar(false);
+    try { localStorage.setItem(CHAVE, String(Date.now())); } catch (e) {}
+  });
+  if (!("IntersectionObserver" in window)) return mostrar(true);
+  new IntersectionObserver(function (vistos) {
+    var v = vistos[vistos.length - 1];
+    if (!fechado) mostrar(!v.isIntersecting && v.boundingClientRect.bottom <= 0);
+  }).observe(doTopo);
 })();
 </script>
 </body>
